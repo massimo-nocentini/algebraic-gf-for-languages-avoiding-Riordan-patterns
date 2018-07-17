@@ -26,4 +26,4 @@ deploy-to-dropbox:
 	cp upstream.pdf ~/Dropbox/thesis-nocentini/Words\ avoiding\ patterns/Algebraic\ generating\ functions\ for\ Riordan\ patterns.pdf 
 
 clean:
-	rm upstream.aux upstream.bbl upstream.blg upstream.log upstream.out upstream.pdf
+	rm -f upstream.aux upstream.bbl upstream.blg upstream.log upstream.out upstream.pdf

@@ -8,12 +8,6 @@ J_index = namedtuple('J_index', ['j'])
 W_index = namedtuple('W_index', ['w_1', 'w_0'])
 
 def words(avoiding, ones, zeros):
-    '''
-    I'm a simple implementation of a word generator, in the sense of Python
-    generator, inspired by a tableau schema. If exausted, `words` yields all
-    binary words that don't contain pattern `avoiding`, using the given
-    occurrences of `ones` and `zeros`, respectively.
-    '''
 
     a = len(avoiding)
 
@@ -34,9 +28,6 @@ def words(avoiding, ones, zeros):
         if not ones and not zeros: yield word
 
     return W([], ones, zeros)
-
-def words_as_strings(bws):
-    return sorted(map(lambda w: ''.join(map(str, w)), bws), key=len)
 
 class avoiding:
 
@@ -64,6 +55,10 @@ class avoiding:
 
         return A
 
+def words_as_strings(bws):
+    J = lambda w: ''.join(map(str, w))
+    return sorted(map(J, bws), key=len)
+
 def rows_sums(M):
     return list(M * sympy.ones(M.rows, 1))
 
@@ -87,10 +82,6 @@ def group_by_length(n_domain, words):
             Z[o+z,o-z] += len(words[W_index(o, z)])
 
     return Z[:rows,:rows]
-
-
-def project(M, row=None, col=None):
-    return list(M[row, :]) if row is not None else list(M[:, col]) if col is not None else M
 
 @avoiding(pattern=lambda j: [1]*(j+1) + [0]*j, G=words)
 def ones_then_zeros_words(table): pass
@@ -141,6 +132,8 @@ def doctests():
      '001011', '010011', '010101', '100011', '100101', '101001', '101010']
 
     >>> M = group_by_ones(n_domain, binary_words[J_index(1)])
+    >>> rows_sums(M)
+    [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047]
     >>> M # doctest: +NORMALIZE_WHITESPACE
     Matrix([
     [   1,   0,   0,   0,  0,  0,  0, 0, 0, 0, 0],
@@ -156,8 +149,6 @@ def doctests():
     [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]])
     >>> print(sympy.latex(M)) # doctest: +SKIP
     \left[\begin{array}{ccccccccccc}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\2 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\4 & 2 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\8 & 4 & 2 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\16 & 8 & 4 & 2 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\32 & 16 & 8 & 4 & 2 & 1 & 0 & 0 & 0 & 0 & 0\\64 & 32 & 16 & 8 & 4 & 2 & 1 & 0 & 0 & 0 & 0\\128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 & 0 & 0 & 0\\256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 & 0 & 0\\512 & 256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 & 0\\1024 & 512 & 256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1\end{array}\right]
-    >>> rows_sums(M)
-    [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047]
 
     >>> binary_words = ones_then_zeros_words(l_domain, j_domain)
     >>> M = group_by_length(l_domain, binary_words[J_index(1)])
@@ -178,6 +169,8 @@ def doctests():
     [64,  0, 32,  0, 16, 0, 8, 0, 4, 0, 2, 0, 1]])
     >>> rows_sums(M)
     [1, 1, 3, 3, 7, 7, 15, 15, 31, 31, 63, 63, 127]
+    >>> print(sympy.latex(M)) # doctest: +SKIP
+    \left[\begin{array}{ccccccccccccc}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\4 & 0 & 2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 4 & 0 & 2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\8 & 0 & 4 & 0 & 2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 8 & 0 & 4 & 0 & 2 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\16 & 0 & 8 & 0 & 4 & 0 & 2 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 16 & 0 & 8 & 0 & 4 & 0 & 2 & 0 & 1 & 0 & 0 & 0\\32 & 0 & 16 & 0 & 8 & 0 & 4 & 0 & 2 & 0 & 1 & 0 & 0\\0 & 32 & 0 & 16 & 0 & 8 & 0 & 4 & 0 & 2 & 0 & 1 & 0\\64 & 0 & 32 & 0 & 16 & 0 & 8 & 0 & 4 & 0 & 2 & 0 & 1\end{array}\right]
 
     >>> M = group_by_length(l_domain, binary_words[J_index(2)])
     >>> M # doctest: +NORMALIZE_WHITESPACE
@@ -197,7 +190,8 @@ def doctests():
     [650,   0, 524,   0, 333,   0, 164,  0, 58,  0, 12, 0, 1]])
     >>> rows_sums(M)
     [1, 1, 3, 4, 11, 15, 38, 55, 135, 201, 483, 736, 1742]
-
+    >>> print(sympy.latex(M)) # doctest: +SKIP
+    \left[\begin{array}{ccccccccccccc}1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\2 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 3 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\6 & 0 & 4 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 9 & 0 & 5 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\18 & 0 & 13 & 0 & 6 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0\\0 & 29 & 0 & 18 & 0 & 7 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\58 & 0 & 44 & 0 & 24 & 0 & 8 & 0 & 1 & 0 & 0 & 0 & 0\\0 & 96 & 0 & 64 & 0 & 31 & 0 & 9 & 0 & 1 & 0 & 0 & 0\\192 & 0 & 151 & 0 & 90 & 0 & 39 & 0 & 10 & 0 & 1 & 0 & 0\\0 & 325 & 0 & 228 & 0 & 123 & 0 & 48 & 0 & 11 & 0 & 1 & 0\\650 & 0 & 524 & 0 & 333 & 0 & 164 & 0 & 58 & 0 & 12 & 0 & 1\end{array}\right]
 
     >>> binary_words = zeros_then_ones_words(n_domain, j_domain)
     >>> words_as_strings([w for w_1 in [3] # doctest: +NORMALIZE_WHITESPACE

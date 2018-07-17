@@ -1,4 +1,4 @@
 
 run-tests:
-	python3.6 -m doctest words.py
+	python3.6 -m doctest fibonacci_rec_snippet.py words.py 
 
