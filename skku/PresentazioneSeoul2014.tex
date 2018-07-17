@@ -1,0 +1,1359 @@
+\documentclass[handout]{beamer}
+%\documentclass{beamer}
+
+\setbeamertemplate{navigation symbols}{}
+\usepackage{color}
+\usepackage{beamerthemeshadow}
+\usepackage[english]{babel}
+\usepackage{amsfonts}
+\usepackage{pstricks,pst-text}
+\usepackage{pst-node,pst-tree}
+\usepackage{amsmath}%
+\usepackage{amssymb}%
+\usepackage{graphicx}
+
+\newtheorem{teo}{Theorem}[section]
+\newtheorem{prop}[teo]{Proposition}
+\newtheorem{coro}[teo]{Corollary}
+\newtheorem{defi}[teo]{Definition}
+
+
+
+\newenvironment<>{varalertblock}[2][.9\textwidth]{%
+  \setlength{\textwidth}{#1}
+  \begin{actionenv}#3%
+    \def\insertblocktitle{#2}%
+    \par%
+    \usebeamertemplate{block alerted begin}}
+  {\par%
+    \usebeamertemplate{block alerted end}%
+  \end{actionenv}}
+
+\newcommand{\SEP}{\mbox{$\ \Bigm|\ $}}
+\def\stdue#1#2{\left\{{#1\atop#2}\right\}}
+\def\stuno#1#2{\left[{#1\atop#2}\right]}
+\newenvironment{quadro}[1]{$$\begin{array}{|c|} \hline \\ {\displaystyle #1}}{\\ \\ \hline \end{array}$$}
+\newenvironment{cornice}[1]{\begin{tabular}{|c|} \hline \\ #1}{ \\ \\ \hline \end{tabular}}
+\def\G{{\cal G}\!}
+\def\Gf#1{\G\left\{#1\right\}}
+\def\GF#1{\mathcal{G} \left\{ #1 \right\}}
+\def\somma{\sum_{k=0}^n}
+\def\sommainf{\sum_{n=0}^\infty}
+\def\stdue#1#2{\left\{{#1\atop#2}\right\}}
+\def\stuno#1#2{\left[{#1\atop#2}\right]}
+\newcommand{\de}{\mbox{\rm d}}
+\newcommand{\NS}{\mbox{\scriptsize${\mathbb{N}}$}}
+\newcommand{\Ra}{\mbox{$\mathcal{R}$}}
+\newcommand{\R}{\mbox{$\mathbb{R}$}}
+\newcommand{\Xa}{\mbox{$\mathcal{X}$}}
+
+\newpsobject{showgrid}{psgrid}{subgriddiv=1,griddots=10,gridlabels=0pt}
+\linespread{1.05}
+\begin{document}
+\title[On the $A$-matrix of Riordan arrays]{On the $A$-matrix of Riordan arrays}
+\author{Donatella Merlini}
+\institute{Dipartimento di Statistica, Informatica, Applicazioni \\ Universit\`a di Firenze, Italia}
+
+\date{ILAS 2014,  Seoul \\ {\bf\color{blue} Riordan arrays and related topics}}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{Outline}
+\tableofcontents
+\end{frame}
+
+
+
+
+
+%\begin{frame}\frametitle{Some references}
+%\small
+%\begin{enumerate}
+%\item[SGWW91] L.~W. Shapiro, S.~Getu, W.-J. Woan, and L.~Woodson.
+% The {R}iordan group.
+%{\em Discrete Applied Mathematics}, 34: 229--239, 1991. \pause
+%\item[Spr94]
+%R.~Sprugnoli.
+% Riordan arrays and combinatorial sums.
+%{\em Discrete Mathematics}, 132: 267--290, 1994. \pause
+%\item[MRSV97]
+%D.~Merlini, D.~G. Rogers, R.~Sprugnoli, and M.~C. Verri.
+% On some alternative characterizations of {R}iordan arrays.
+%{\em Canadian Journal of Mathematics}, 49(2): 301--320, 1997. \pause
+%\item[MS11] D. Merlini and R. Sprugnoli. Algebraic aspects of some Riordan arrays related to binary words avoiding a pattern.
+%{\em Theoretical Computer Science}, 412 (27), 2988-3001, 2011.
+%\end{enumerate}
+%\end{frame}
+
+
+
+
+
+
+\section{Some notation and basic properties}
+
+\begin{frame}\frametitle{Definition in terms of $d(t)$ and $h(t)$}
+\begin{itemize}
+\item
+A \emph{Riordan array} is a pair
+\begin{alertblock}{ }
+$$D=\Ra(d(t),\ h(t))$$
+\end{alertblock}
+in which $d(t)$ and $h(t)$ are formal power series such that $d(0)\neq 0$ and  $h(0)= 0$; if
+$h^\prime(0)\neq 0$ the Riordan array is called \emph{proper}.
+\item The pair defines an infinite, lower triangular array $(d_{n,k})_{n,k\in N}$ where:
+\begin{alertblock}{ }
+$$d_{n,k}=[t^n]d(t)(h(t))^k$$
+\end{alertblock}
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}\frametitle{The most simple example: the Pascal triangle}
+{\color{blue} $$P = \Ra \left( \frac{1}{1-t},\ \frac{t}{1-t} \right)$$}
+$$d_{n,k}=[t^n] \frac{1}{1-t} \cdot \frac{t^k}{(1-t)^k} = [t^{n-k}](1-t)^{-k-1} = {n \choose k}$$
+
+$$
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 1 & 1  \\
+  2 & 1 & 2 & 1  \\
+  3 & 1 & 3 & 3 & 1  \\
+  4 & 1 & 4 & {\bf\color{red}6} & {\bf\color{red}4} & 1  \\
+  5 & 1 & 5 & 10 & {\bf\color {blue}10} & 5 & 1 \\
+\end{array}
+$$
+
+\end{frame}
+
+%\begin{frame}\frametitle{An example: the Catalan triangle}
+%{\color{blue} $$C = \Ra \left( {1 -\sqrt{1-4t} \over 2t},\ {1 -\sqrt{1-4t} \over 2}\right)$$}
+%$$ d_{n,k}=[t^n]d(t)(h(t))^k=[t^{n+1}]\left({1 -\sqrt{1-4t} \over 2} \right)^{k+1}={k+1 \over n+1}{2n-k \choose n-k}$$
+%
+%$$
+%\begin{array}{c|cccccc}
+%  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+%  0 & 1  \\
+%  1 & 1 & 1  \\
+%  2 & 2 & 2 & 1  \\
+%  3 & 5 & 5 & 3 & 1  \\
+%  4 & 14 & 14 & 9 & 4 & 1  \\
+%  5 & 42 & 42 & 28 & 14 & 5 & 1 \\
+%\end{array}
+%$$
+%
+%\end{frame}
+
+
+
+%\begin{frame}\frametitle{Pascal triangle: construction by columns}\begin{center}
+%
+%{\color{blue} $d(t) h(t)^k$ is the g.f. of column $k$}
+%
+%$$\frac{1}{1-t}, \quad \frac{t}{(1-t)^2}, \quad \frac{t^2}{(1-t)^3}, \cdots$$
+%
+%$$
+%\begin{array}{c|cccccc}
+%  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+%  0 & 1  \\
+%  1 & 1 & 1  \\
+%  2 & 1 & 2 & 1  \\
+%  3 & 1 & 3 & 3 & 1  \\
+%  4 & 1 & 4 & {\bf\color{red}6} & {\bf\color{red}4} & 1  \\
+%  5 & 1 & 5 & 10 & {\bf\color {blue}10} & 5 & 1 \\
+%\end{array}
+%$$
+%
+%\end{center}\end{frame}
+
+%\begin{frame}\frametitle{Pascal triangle: construction by rows}\begin{center}
+%
+%
+%\psset{unit=0.6cm}
+%\begin{pspicture}(0,0)(4.5,3.5)
+%  \rput(0.5,2){$n+1$}
+%  \rput(0.5,3){$n$}
+%  \rput(3,1){$k+1$}
+%  \rput(2,1){$k$}
+%  \pscircle(2,3){0.3}
+%  \pscircle[fillstyle=solid,fillcolor=blue](3,2){0.3}
+%  \pscircle(3,3){0.3}
+%  \rput(2,3){{\color{red}1}}
+%  \rput(3,3){{\color{red}1}}
+%\end{pspicture}
+%$${n+1 \choose k+1} = {n \choose k} + {n \choose k+1}$$
+%
+% \end{center}\end{frame}
+
+
+\begin{frame}\frametitle{The $A$ and $Z$ sequences}
+An alternative definition, is in terms of the so-called $A$-sequence and $Z$-sequence, with generating functions $A(t)$ and $Z(t)$ satisfying
+the relations:
+$$ h(t)=tA(h(t)), \quad d(t)={d_0\over 1-tZ(h(t))} \quad \mbox{with} \quad d_0=d(0).$$
+\begin{alertblock}{ }
+$$
+d_{n+1,k+1}=a_0d_{n,k}+a_1d_{n,k+1}+a_2d_{n,k+2}+\cdots
+$$
+$$
+d_{n+1,0}=z_0d_{n,0}+z_1d_{n,1}+z_2d_{n,2}+\cdots
+$$
+\end{alertblock}
+{\color{red} Pascal triangle: $A$-sequence $1, 1, 0, 0, \cdots \Longrightarrow A(t)=1+t$}
+\end{frame}
+
+
+%\begin{frame}\frametitle{The $A$-sequence for the Catalan triangle}
+%
+%\begin{center}
+%$$
+%\begin{array}{c|cccccccc}
+%n/k  & 0 & 1 & 2 & 3 & 4 &5 &6 &7  \\ \cline{1-9}
+%0 & 1 & & & & & & &\\
+%1 & 1 & 1 & & &  & & &\\
+%2 & 2& 2 & 1 & & & &  &\\
+%3 & {\bf\color{red}5} & {\bf\color{red}5} & {\bf\color{red}3} & {\bf\color{red}1} & & &  &\\
+%4 & 14 & {\bf\color{blue}14} & 9 & 4 & 1& & & \\
+%5 & 42 & 42 & 28 & 14 & 5 &1 & &\\
+%6 & 132 & 132 & {\bf\color{red}90} & {\bf\color{red}48} & {\bf\color{red}20} & {\bf\color{red}6}& {\bf\color{red}1} &\\
+%7 & 429 & 429 &  297 &{\bf\color{blue}165} & 75 & 27 &  7 &1\\
+%\end{array}
+%$$
+
+%{\color{red}  $A$-sequence $1, 1, 1, 1, \cdots \Longrightarrow A(t)=\frac{1}{1-t}$}
+%
+%\end{center}
+%\end{frame}
+
+%\begin{frame}\frametitle{The relation between $A(t)$ and $h(t)$}\begin{center}
+%{\color{blue}
+%The $A$-sequence is unique and only depends on $h(t)$
+%$$h(t) = tA(h(t))$$}
+%$$\mbox{\color{red} Pascal} \quad h(t) =t(1+h(t))$$
+%$$h_P(t) = \frac{t}{1-t}$$
+%
+%$$\mbox{\color{red} Catalan} \quad h(t) = t \frac{1}{1-h(t)}$$
+%$$h_C(t) = \frac{1-\sqrt{1-4t}}{2}.$$
+%
+%\end{center}\end{frame}
+
+
+
+%\begin{frame}\frametitle{The $B$-sequence: $B(t) = A(t)^{-1}$}
+%\begin{center}
+%$d_{n,k}$ linearly depends on the elements of row $n+1$
+%$$
+%\begin{array}{c|cccccc}
+%  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+%  0 & 1  \\
+%  1 & 1 & 1  \\
+%  2 & 1 & 2 & 1  \\
+%  3 & 1 & 3 & 3 & 1  \\
+%  4 & 1 & 4 & {\bf\color{blue}6} & 4 & 1  \\
+%  5 & 1 & 5 & 10 & {\bf\color{red}10} & {\bf\color{red}5} & {\bf\color{red}1} \\
+%\end{array}
+%$$
+%
+%$$\sum_{j=0}^n (-1)^j {n+1 \choose k+j+1} = {n \choose k}$$
+%\end{center}\end{frame}
+
+
+
+%\begin{frame}\frametitle{$A$-approach to R.a.'s}
+%
+%\begin{enumerate}
+%\item T. X. He and R. Sprugnoli.
+%Sequence characterization of Riordan arrays.{\em Discrete Mathematics}, 309: 3962--3974,  2009.
+%\end{enumerate}
+%{\color{blue}
+%$$\mbox{Product} \quad A_3(t) = A_2(t) A_1\left( \frac{t}{A_2(t)} \right)$$
+%$$\mbox{Inverse} \quad A^\ast(t) = \left[ \frac{1}{A(y)} \SEP y = tA(y) \right]$$
+%}
+%
+%$$A_{P\ast C}(t) = \frac{1}{1-t} \left[ 1+y \SEP y=t(1-t) \right] = \frac{1+t-t^2}{1-t}$$
+%$$A_{C\ast P}(t) = (1+t) \left[ \frac{1}{1-y} \SEP y=\frac{t}{1+t} \right] =(1+t)^2$$
+%$$A_{P^{-1}}(t) = \left[ \frac{1}{1+y} \SEP y=t(1+y) \right] = 1-t$$
+%\end{frame}
+
+
+
+\begin{frame}\frametitle{Pascal triangle: the $A$-matrix (not unique)}\begin{center}
+\begin{align*}
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 1 & 1  \\
+  2 & 1 & 2 & 1  \\
+  3 & 1 & {\bf\color{red}3} & {\bf\color{red}3} & 1  \\
+  4 & 1 & {\bf\color{red}4} & 6 & 4 & 1  \\
+  5 & 1 & 5 & {\bf\color{blue}10} & 10 & 5 & 1 \\
+\end{array}
+& & \displaystyle{
+\begin{array}{l}
+P^{[0]}(t) = 1 \qquad P^{[1]}(t) = 1+t \\
+\\
+A(t) = {P^{[0]}(t)+\sqrt{P^{[0]}(t)^2+4tP^{[1]}(t)} \over 2} \\
+\\
+A(t) = \frac{1 + \sqrt{1+4t+4t^2}}{2} = 1+t
+\end{array}}
+\end{align*}
+\psset{unit=0.6cm}
+\begin{pspicture}(0,0)(4.5,4.5)
+  \rput(0.5,2){$n+1$}
+  \rput(0.5,3){$n$}
+  \rput(0.5,4){$n-1$}
+  \rput(3,1){$k+1$}
+  \rput(2,1){$k$}
+  \pscircle(2,4){0.3}
+  \pscircle[fillstyle=solid,fillcolor=blue](3,2){0.3}
+  \pscircle(2,3){0.3}
+  \pscircle(3,4){0.3}
+  \rput(2,4){\color{red}1}
+  \rput(2,3){\color{red}1}
+  \rput(3,4){\color{red}1}
+\end{pspicture}
+
+\end{center}\end{frame}
+
+
+
+
+
+
+\begin{frame}\frametitle{A graphical representation of the $A$-matrix}
+\begin{enumerate}
+\item {\small D.~Merlini, D.~G. Rogers, R.~Sprugnoli, and M.~C. Verri.
+ On some alternative characterizations of {R}iordan arrays.
+{\em Canadian Journal of Mathematics}, 49(2): 301--320, 1997.}
+\end{enumerate}
+\vspace{-0.7cm}
+\begin{figure}[h]
+  \centering
+   \psset{unit=1cm}
+    \begin{pspicture}(0,0.5)(6,6.5)
+         \psline[linewidth=0.5pt]{-}(0,6)(5.5,6)
+         \psline[linewidth=0.5pt]{-}(0,6)(0,0.5)
+         \psline[linewidth=0.5pt,linecolor=lightgray]{-}(0,6)(5.5,0.5)
+
+        %COLONNE
+        \pscustom[linewidth=0.5pt]{
+           \psline[linewidth=0.5pt]{-}(0.6,5.4)(0.6,1.7)
+           \psline[linewidth=0.5pt]{-}(0.6,1.7)(1.35,1.7)
+           \psline[linewidth=0.5pt]{-}(1.35,1.7)(1.35,4.7)
+        %\psline[linewidth=0.5pt,linecolor=lightgray]{-}(0.9,5)(6,0)
+           \gsave
+              \fill[fillstyle=solid,fillcolor=lightgray]
+           \grestore
+        }
+        \pscustom[linewidth=0.5pt]{
+            \psline[linewidth=0.5pt]{-}(1.35,4.7)(1.35,1.7)
+            \psline[linewidth=0.5pt]{-}(1.35,1.7)(4.3,1.7)
+            %\psline[linewidth=0.5pt,linecolor=lightgray]{-}(4.3,1.7)(1.3,4.7)
+           \gsave
+                \fill[fillstyle=solid,fillcolor=lightgray]
+            \grestore
+         }
+        \pscustom[linewidth=0.5pt]{
+            \psline[linewidth=0.5pt]{-}(4.3,1.7)(1.7,1.7)
+            \psline[linewidth=0.5pt]{-}(2.1,1.7)(2.1,1)
+            \psline[linewidth=0.5pt]{-}(2.1,1)(5,1)
+            %\psline[linewidth=0.5pt,linecolor=lightgray]{-}(4.3,1.7)(1.3,4.7)
+            \gsave
+                \fill[fillstyle=solid,fillcolor=gray]
+            \grestore
+         }
+        % \pscustom[linewidth=0.5pt]{
+%            \psline[linewidth=0.5pt]{-}(4.7,1.3)(1.7,1.3)
+%            \psline[linewidth=0.5pt]{-}(1.7,1.3)(2.1,1.3)
+%            \psline[linewidth=0.5pt]{-}(2.1,1.3)(2.1,0.9)
+%            \psline[linewidth=0.5pt]{-}(2.1,0.9)(2.5,0.9)
+%            \psline[linewidth=0.5pt]{-}(2.5,0.9)(2.5,0.5)
+%            \psline[linewidth=0.5pt]{-}(2.5,0.5)(5.5,0.5)
+%            %\psline[linewidth=0.5pt,linecolor=lightgray]{-}(4.3,1.7)(1.3,4.7)
+%            \gsave
+%                \fill[fillstyle=solid,fillcolor=gray]
+%            \grestore
+%         }
+        % \psline[linewidth=0.5pt]{-}(0.9,1.7)(6,1.7)
+        \psline[linewidth=0.5pt]{-}(4.3,1.7)(5.5,1.7)
+         \psline[linewidth=0.5pt]{-}(0.6,5.1)(0.6,6)
+         \psline[linewidth=0.5pt]{-}(1.35,4.7)(1.35,6)
+         \psline[linewidth=0.5pt]{-}(4.7,1)(5.5,1)
+         %\psline[linewidth=0.5pt]{-}(5.5,0.5)(6,0.5)
+
+         \rput(1,2){$\alpha_{0,0}$}
+         \rput(1.75,2){$\alpha_{0,1}$}
+         \rput(2.45,2){$\alpha_{0,2}$}
+         \rput(3.1,2){$\cdots$}
+
+         \rput(1,2.5){$\alpha_{1,0}$}
+         \rput(1.75,2.5){$\alpha_{1,1}$}
+         \rput(1,3.1){$\vdots$}
+         \rput(1.75,3.1){$\vdots$}
+         \rput(2.45,2.5){$\cdots$}
+
+         \rput(2.45,1.3){$\rho_{0}$}
+         \rput(3.1,1.3){$\rho_{1}$}
+         \rput(3.85,1.3){$\cdots$}
+
+         % PUNTI
+         \pscircle[fillstyle=solid,
+          fillcolor=black]
+          (1.75,1.3){0.1}
+
+    \end{pspicture}
+   %\caption{The zones which $d_{n+1,k+1}$ can depend on.}\label{AA}
+\end{figure}
+\end{frame}
+
+
+
+
+\begin{frame}\frametitle{The  $A$-matrix in general {\tiny [MSRV97]}}
+\begin{alertblock}{ }
+$$ d_{n+1,k+1}={\underset{i\geq0}{ \displaystyle\sum }}{\underset{j\geq0}{ \displaystyle\sum }}\alpha_{i,j}d_{n-i,k+j}+ \underset{j\geq
+0}{\displaystyle\sum}\rho_jd_{n+1,k+j+2}.
+$$
+\end{alertblock}
+Matrix $(\alpha_{i,j})_{i,j\in \mathbb{N}}$  is called the
+$A$-matrix of the Riordan array. If,  for $i \geq 0:$
+$$P^{[i]}(t)=\alpha_{i,0}+\alpha_{i,1}t+\alpha_{i,2}t^2+\alpha_{i,3}t^3+\ldots$$
+ and $Q(t)$ is the generating function for the
+sequence $(\rho_j)_{j\in \mathbb{N}}$, then we have:
+\begin{alertblock}{ }
+$$
+\dfrac{h(t)}{t}=\underset{i\geq 0}{\displaystyle\sum}t^iP^{[i]}(h(t))+\dfrac{h(t)^{2}}{t}Q(h(t)).
+$$
+$$
+A(t) =\underset{i\geq 0}{\displaystyle\sum}t^iA(t)^{-i}P^{[i]}(t)+tA(t)Q(t).
+$$
+\end{alertblock}
+\end{frame}
+
+
+\section{Lattice paths and Riordan arrays}
+
+\begin{frame}\frametitle{A model of underdiagonal paths {\tiny from $(0,0)$ to $(n,n-k)$} {\tiny [MSRV97]}}
+Possible steps originating from a given point in $Z^2$  and their position in the matrix:  e=east, n=north, w=ovest.
+\begin{center}
+\includegraphics[width=4cm,angle=270]{schema2.ps}
+\end{center}
+
+The model allows \emph{privileged access} to the main diagonal.
+\end{frame}
+
+
+
+\begin{frame}\frametitle{Steps: $e, n$ and $n^2e$}
+\begin{center}
+\begin{align*}
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 1 & 1  \\
+  2 & 3 & 2 & 1  \\
+  3 & 9 & 7 & 3 & 1  \\
+  4 & 31 & {\bf\color{red}24} & 12 & {\bf\color{red}4} & 1  \\
+  5 & 113 & 89 & {\bf\color{blue}46} & {\bf\color{red}18} & 5 & 1 \\
+\end{array}
+& & \displaystyle{
+\begin{array}{l}
+P^{[0]}(t) = 1+t^2 \quad Q^{[1]}(t) = 1 \\
+\\
+A(t) = P^{[0]}(t)+tA(t) Q^{[1]}(t) \\
+\\
+A(t) = \frac{1+t^2}{1-t} = {\tiny 1+t+2t^2+2t^3+\cdots} \\
+\\
+h(t)={1-\sqrt{1-4t-4t^2} \over 2(1+t)} \quad d(t)=h(t)/t
+\end{array}}
+\end{align*}
+\psset{unit=0.6cm}
+\begin{pspicture}(0,0)(4.5,4.5)
+  \rput(0.5,2){$n+1$}
+  \rput(0.5,3){$n$}
+ % \rput(0.5,4){$n-1$}
+ \rput(4.5,1){{\small $k+2$}}
+  \rput(3,1){{\small $k+1$}}
+  \rput(2,1){{\small $k$}}
+  %\pscircle(2,4){0.3}
+  \pscircle[fillstyle=solid,fillcolor=blue](3,2){0.3}
+  \pscircle(2,3){0.3}
+  \pscircle(4,2){0.3}
+  \pscircle(4,3){0.3}
+  \rput(2,3){\color{red}1}
+  \rput(4,2){\color{red}1}
+  \rput(4,3){\color{red}1}
+\end{pspicture}
+
+\end{center}\end{frame}
+
+
+
+\begin{frame}\frametitle{Steps: $e, n$ and $n^2e$ in two colors}
+\begin{center}
+\begin{align*}
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 1 & 1  \\
+  2 & 4 & 2 & 1  \\
+  3 & 13 & 9 & 3 & 1  \\
+  4 & 52 & {\bf\color{red}34} & 15 & {\bf\color{red}4} & 1  \\
+  5 & 214 & 146 & {\bf\color{blue}64} & {\bf\color{red}22} & 5 & 1 \\
+\end{array}
+& & \displaystyle{
+\begin{array}{l}
+P^{[0]}(t) = 1+{\bf\color{red}2}t^2 \quad Q^{[1]}(t) = 1 \\
+\\
+A(t) = P^{[0]}(t)+tA(t) Q^{[1]}(t) \\
+\\
+A(t) = \frac{1+2t^2}{1-t} = {\tiny 1+t+3t^2+3t^3+\cdots} \\
+\\
+h(t)={1-\sqrt{1-4t-8t^2} \over 2(1+2t)} \quad d(t)=h(t)/t
+\end{array}}
+\end{align*}
+\psset{unit=0.6cm}
+\begin{pspicture}(0,0)(4.5,4.5)
+  \rput(0.5,2){$n+1$}
+  \rput(0.5,3){$n$}
+ % \rput(0.5,4){$n-1$}
+ \rput(4.5,1){{\small $k+2$}}
+  \rput(3,1){{\small $k+1$}}
+  \rput(2,1){{\small $k$}}
+  %\pscircle(2,4){0.3}
+  \pscircle[fillstyle=solid,fillcolor=blue](3,2){0.3}
+  \pscircle(2,3){0.3}
+  \pscircle(4,2){0.3}
+  \pscircle(4,3){0.3}
+  \rput(2,3){\color{red}1}
+  \rput(4,2){\color{red}1}
+  \rput(4,3){{\bf\color{red}2}}
+\end{pspicture}
+
+\end{center}\end{frame}
+
+
+
+\begin{frame}\frametitle{Steps: $e, n$ and $n^3e$}
+\begin{center}
+\begin{align*}
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 1 & 1  \\
+  2 & 2 & 2 & 1  \\
+  3 & 6 & 5 & 3 & 1  \\
+  4 & 19 & {\bf\color{red}16} & 9 & 4 & {\bf\color{red}1}   \\
+  5 & 63 & 54 & {\bf\color{blue}31} & {\bf\color{red}14} & 5 & 1 \\
+\end{array}
+& & \displaystyle{
+\begin{array}{l}
+P^{[0]}(t) = 1+t^3 \quad Q^{[1]}(t) = 1 \\
+\\
+A(t) = \frac{1+t^3}{1-t} = \\ ={\tiny 1+t+t^2+2t^3+2t^4\cdots} \\
+\\
+h(t)=t+th(t)^3+h(t)^2 \\ d(t)=h(t)/t
+\end{array}}
+\end{align*}
+\psset{unit=0.6cm}
+\begin{pspicture}(0,0)(5,4.5)
+
+  \rput(0.5,2){$n+1$}
+  \rput(0.5,3){$n$}
+ % \rput(0.5,4){$n-1$}
+ %\rput(4.5,1){{\small $k+2$}}
+  \rput(3,1){{\small $k+1$}}
+  \rput(2,1){{\small $k$}}
+  %\pscircle(2,4){0.3}
+  \pscircle[fillstyle=solid,fillcolor=blue](3,2){0.3}
+  \pscircle(2,3){0.3}
+  \pscircle(4,2){0.3}
+  \pscircle(5,3){0.3}
+  \rput(2,3){\color{red}1}
+  \rput(4,2){\color{red}1}
+  \rput(5,3){\color{red}1}
+  %\showgrid
+\end{pspicture}
+
+\end{center}\end{frame}
+
+
+%\begin{frame}{}
+%If we put $y=h(t),$ then we have
+% $y(0)=0,$  $y=t(1+y^3)/(1-y)$ and therefore, by Lagrange inversion:
+%$$
+%d_{n,k}=[t^n]{y \over t} y^k=[t^{n+1}]y^{k+1}=
+%$$
+%$$
+%={k+1 \over n+1} [y^{n-k}]\left( {1+y^3 \over 1-y }\right)^{n+1}={k+1 \over n+1}
+%\sum _{j=0}^{n-k}{n+1 \choose j/3} {2n-k-j \choose n-k-j}
+%$$
+%
+%\end{frame}
+
+
+
+
+\begin{frame}\frametitle{Lattice paths with four types of steps -1-}
+\begin{enumerate}
+\item M. Dziemia\'nczuk.
+Counting lattice paths with four types of steps. {\em Graphs and Combinatorics}, 2013.
+\end{enumerate}
+$S(n,k)$ number of  paths from $(0,0)$ to $(n,k)$ in $Z\times N$ consisting of four types of steps:
+horizontal $H=(1,0),$ vertical $V=(0,1),$ diagonal $D=(1,1)$ and sloping $L=(-1,1).$
+
+For $n+k \geq 0, k \geq 0$ we have $S(-k,k)=1$ and:
+$$S(n,k)=S(n-1,k-1)+S(n-1,k)+S(n,k-1)+S(n+1,k-1)$$
+
+
+\begin{figure}[h]\centering
+  \psset{unit=0.6cm}
+  \begin{pspicture}(0,0)(4,3)
+
+  \psline[linewidth=1pt,linecolor=red]{o->}(1,1)(2,2)
+  \psline[linewidth=1pt,linecolor=red]{o->}(1,2)(2,2)
+  \psline[linewidth=1pt,linecolor=red]{o->}(2,1)(2,2)
+  \psline[linewidth=1pt,linecolor=red]{o->}(3,1)(2,2)
+  \rput(2,-0.5){$n$}
+ \rput(-0.5,2){$k$}
+\showgrid
+ \end{pspicture}
+
+\end{figure}
+
+
+\end{frame}
+
+
+
+\begin{frame}\frametitle{Lattice paths with four types of steps -2-}
+If we make the transformation $S(n,k) \rightsquigarrow S^\prime (n+k,n)$ we obtain a
+Riordan array which can be easily studied in terms of $A$-matrix.
+
+\begin{figure}[h]\centering
+  \psset{unit=0.6cm}
+\begin{pspicture}(0,0)(4,4)
+ \pscircle[fillstyle=solid,fillcolor=blue](2,1){0.2}
+ \pscircle[fillstyle=solid,fillcolor=red](3,1){0.2}
+ \pscircle[fillstyle=solid,fillcolor=red](2,2){0.2}
+ \pscircle[fillstyle=solid,fillcolor=red](1,2){0.2}
+ \pscircle[fillstyle=solid,fillcolor=red](1,3){0.2}
+ \rput(2,-0.5){$n$}
+\rput(-1,1){$n+k$}
+\showgrid
+ \end{pspicture}
+
+\end{figure}
+$
+\displaystyle{
+\begin{array}{l}
+P^{[0]}(t) = 1+t, P^{[1]}(t)=1, Q^{[1]}(t) = 1 \\
+
+h(t)=t+th(t)+t^2+h(t)^2, h(t)={1-t -\sqrt{1-6t-3t^2} \over 2}
+\\
+A(t) = \frac{1+t+\sqrt{1+6t-3t^2}}{2(1-t)} = {\tiny 1+3t+9t^3-27t^4+135t^5-648t^6\cdots} \\
+\end{array}}
+$
+\end{frame}
+
+
+\begin{frame}\frametitle{Lattice paths  from $(0,0)$ to $(k,n-k)$ in $N \times N$}
+\begin{center}
+$$
+\begin{array}{c|cccccc}
+  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+  0 & 1  \\
+  1 & 2 & 1  \\
+  2 & 7 & 5 & 1  \\
+  3 & 29 & {\bf\color{red}22} & 8 & 1  \\
+  4 & 133 & {\bf\color{red}104} & {\bf\color{red}46} & 11 & 1   \\
+  5 & 650 & 517 & {\bf\color{blue}251} & {\bf\color{red}79} & 14 & 1 \\
+\end{array}
+$$
+
+$$ \Ra \left( {1-t -\sqrt{1-6t-3t^2} \over 2t(1+t)}, {1-t -\sqrt{1-6t-3t^2} \over 2} \right) $$
+
+
+\end{center}
+
+\end{frame}
+
+
+%\begin{frame}\frametitle{Lattice paths from $(0,0)$ to $(k,n-k)$  in $Z \times N$}
+%
+%\begin{center}
+%$$
+%\begin{array}{c|cccccc}
+%  n/k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+%  0 & 1  \\
+%  1 & 3 & 1  \\
+%  2 & 15 & 6 & 1  \\
+%  3 & 81 & 33 & 9 & 1  \\
+%  4 & 459 & 189 & 60 & 12 & 1   \\
+%  5 & 2673 & 1107 & 378 & 96 & 15 & 1 \\
+%\end{array}
+%$$
+%
+%$$ \Ra \left( {1 \over \sqrt{1-6t-3t^2}}, {1-t -\sqrt{1-6t-3t^2} \over 2}
+%\right) $$
+%
+%\end{center}
+%\end{frame}
+
+
+
+\section{Riordan arrays and binary words avoiding a pattern}
+
+
+\begin{frame} \frametitle{Binary words avoiding a pattern}
+\begin{itemize}
+\item
+ We consider the language of binary words with no occurrence of a pattern  $\mathfrak{p}=p_0\cdots p_{h-1}$.
+ \item  The problem of determining the generating function  counting
+the number of words with respect to their length has been studied
+by several authors.
+
+\begin{enumerate}
+\item L.~J. Guibas and M.~Odlyzko.
+ Long repetitive patterns in random sequences.
+{\em Zeitschrift f\"{u}r Wahrscheinlichkeitstheorie}, 53:241--262,
+  1980.
+\item R.~Sedgewick and P.~Flajolet.
+ {\em An {I}ntroduction to the {A}nalysis of {A}lgorithms}.
+Addison-Wesley, Reading, MA, 1996.
+\end{enumerate}
+\item The fundamental notion is that of the \emph{autocorrelation vector} of bits $c=(c_0,\ldots ,c_{h-1})$ associated to a given
+$\mathfrak{p}$.
+\end{itemize}
+\end{frame}
+
+
+%\begin{frame} \frametitle{The pattern $\mathfrak{p}=110011$}
+%\begin{center}
+%\begin{tabular}{cccccc|ccccccccc}
+%  1& 1 & 0 & 0 & 1 & 1 &  &  \multicolumn{5}{c}{Tails}  \\
+%  \hline \pause
+%  1& 1 & 0 & 0 & 1 & 1 & &   &   &   &   &   &    1 \\ \pause
+%   & 1 & 1 & 0 & 0 & 1 & 1 &  &   &   &   &   &    0 \\ \pause
+%   & &  1  & 1 & 0 & 0 & 1 & 1 & &   &   &   &    0 \\ \pause
+%   & &   & 1  & 1 & 0 & 0 & 1 & 1 &  &   &   &    0 \\ \pause
+%  &  &   &   &  1 & 1 & 0 & 0 & 1 & 1 &  &   &    1\\ \pause
+%    &  &   &   &  & 1 & 1 & 0 & 0 & 1 & 1 &  &      1\\
+%\end{tabular}
+%\end{center}
+%The autocorrelation vector is then $c=(1,0,0,0,1,1)$
+%\end{frame}
+
+\begin{frame} \frametitle{The pattern $\mathfrak{p}=10101$}
+\begin{center}
+\begin{tabular}{ccccc|cccccccc}
+  1 & 0 & 1 & 0 & 1 &  &  \multicolumn{6}{c}{Tails}  \\
+  \hline \pause
+  1 & 0 & 1 & 0 & 1 & &   &   &   &   &   &    1 \\ \pause
+    & 1 & 0 & 1 & 0 & 1 &  &   &   &   &   &    0 \\ \pause
+    &   & 1 & 0 & 1 & 0 & 1 & &   &   &   &    1 \\ \pause
+    &   &   & 1 & 0 & 1 & 0 & 1 &  &   &   &    0 \\ \pause
+    &   &   &   & 1 & 0 & 1 & 0 & 1 &  &   &    1\\
+\end{tabular}
+\end{center}
+The autocorrelation vector is then $c=(1,0,1,0,1)$ and  $C^{[\mathfrak{p}]}(x,y)=1+xy+x^2y^2$ is the bivariate
+autocorrelation polynomial.
+\end{frame}
+
+
+\begin{frame}\frametitle{The bivariate generating function}
+Let $F_{n,k}^{[\mathfrak{p}]}$ denotes the number of words excluding the pattern and having $n$ bits $1$ and $k$ bits $0,$
+then  we have
+$$
+F^{[\mathfrak{p}]}(x,y)=\sum_{n,k \geq 0}F_{n,k}^{[\mathfrak{p}]}x^ny^k
+=\genfrac{}{}{1pt}{0}{C^{[\mathfrak{p}]}(x,y)}{(1-x-y)C^{[\mathfrak{p}]}(x,y) +x^{n_1^{\mathfrak{p}}}y^{n_0^{\mathfrak{p}}}},
+$$
+where $n_1^{[\mathfrak{p}]}$ and  $n_0^{[\mathfrak{p}]}$ correspond to the number of ones and zeroes in the pattern and
+$C^{[\mathfrak{p}]}(x,y)$ is the bivariate autocorrelation polynomial.
+
+\end{frame}
+
+
+
+\begin{frame}\frametitle{An example with $\mathfrak{p}= 10101$}
+Since $C^{[\mathfrak{p}]}(x,y)=1+xy+x^2y^2$ we have:
+$$F^{[\mathfrak{p}]}(x,y)={1+xy+x^2y^2 \over (1-x-y)(1+xy+x^2y^2)+x^3y^2}. $$
+$$
+\begin{array}{c|cccccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5 &6 &7  \\ \cline{1-9} 0 & {\bf\color{red} 1} & {\bf\color{green} 1} & {\bf\color{green}1} & {\bf\color{green}1}&
+{\bf\color{green}1}
+&  {\bf\color{green}1} & {\bf\color{green}1} & {\bf\color{green}1}\\
+1 & {\bf\color{blue} 1} & {\bf\color{red}2} & 3 & 4 & 5 & 6 & 7 & 8 \\
+2 & {\bf\color{blue} 1} & 3 & {\bf\color{red}6} & 10 & 15 & 21 & 28 & 36\\
+3 & {\bf\color{blue} 1} & 4 & 9 & {\bf\color{red}18} & 32 & 52& 79 & 114\\
+4 & {\bf\color{blue} 1} & 5 & 13 & 30 & {\bf\color{red}60} & 109& 184 & 293\\
+5 & {\bf\color{blue} 1} & 6 & 18 & 46 & 102 & {\bf\color{red}204} & 377 & 654\\
+6 & {\bf\color{blue} 1} & 7 & 24 & 67 & 163 & 354& {\bf\color{red}708} & 1324\\
+7 & {\bf\color{blue} 1} & 8 & 31 & 94 & 248 &580& 1245 &{\bf\color{red}2490}
+\end{array}
+$$
+\end{frame}
+
+\begin{frame}\frametitle{...the lower and upper triangular parts}
+\begin{columns}
+\begin{column}{5cm}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & {\bf\color{red}1} & & & & & \\
+1 & {\bf\color{red}2} & {\bf\color{blue} 1} & & &  & \\
+2 & {\bf\color{red}6}& 3 & {\bf\color{blue} 1} & & & \\
+3 & {\bf\color{red}18} & 9 & 4 & {\bf\color{blue} 1} & & \\
+4 & {\bf\color{red}60} & 30 & 13 & 5 & {\bf\color{blue} 1}& \\
+5 & {\bf\color{red}204} & 102 & 46 & 18 & 6 &{\bf\color{blue} 1} \\
+\end{array}
+$$
+\end{column}
+\begin{column}{5cm}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & {\bf\color{red}1} & & & & & \\
+1 & {\bf\color{red}2} & {\bf\color{green}1} & & &  & \\
+2 & {\bf\color{red}6}& 3 & {\bf\color{green}1} & & & \\
+3 & {\bf\color{red}18} & 10 & 4 & {\bf\color{green}1} & & \\
+4 & {\bf\color{red}60} & 32 & 15 & 5 & {\bf\color{green}1}&  \\
+5 & {\bf\color{red}204} & 109 & 52 & 21 & 6 &{\bf\color{green}1} \\
+\end{array}
+$$
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}\frametitle{Matrices ${\cal{R}^{[\mathfrak{p}]}}$ and  ${\cal{R}^{[\bar{\mathfrak{p}]}}}$}
+\begin{itemize}
+\item
+Let $R_{n,k}^{[\mathfrak{p}]}=F_{n,n-k}^{[\mathfrak{p}]}$ with $k\leq n.$  More precisely, $R_{n,k}^{[\mathfrak{p}]}$ counts the number of words
+avoiding $\mathfrak{p}$ with $n$ bits one and $n-k$  bits zero.
+\item
+Let $\bar{\mathfrak{p}}=\bar{p}_{0}\ldots\bar{p}_{h-1}$ be the conjugate
+pattern.
+\item We obviously have $R_{n,k}^{[\bar{\mathfrak{p}}]}=F_{n,n-k}^{[\bar{\mathfrak{p}}]}=F_{n-k,n}^{[\mathfrak{p}]},$ therefore, the matrices
+${\cal{R}^{[\mathfrak{p}]}}$ and ${\cal{R}^{[\bar{\mathfrak{p}]}}}$ represent the lower and upper triangular part of the array
+${\cal{F}^{[\mathfrak{p}]}},$ respectively.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}\frametitle{Riordan patterns {\tiny [MS11]}}
+\begin{itemize}
+\item
+When matrices
+${\cal{R}^{[\mathfrak{p}]}}$ and ${\cal{R}^{[\bar{\mathfrak{p}]}}}$ are (both) Riordan arrays?
+\item
+We say that $\mathfrak{p}=p_0...p_{h-1}$ is a Riordan pattern if
+and only if
+\begin{alertblock}{ }
+$$C^{[\mathfrak{p}]}(x,y)=C^{[\mathfrak{p}]}(y,x)=
+\sum_{i=0}^{\lfloor(h-1)/2\rfloor}c_{2i}x^iy^i, \;
+|n_1^{[\mathfrak{p}]}-n_0^{[\mathfrak{p}]}|\in
+\left\{0,1\right\}.$$
+\end{alertblock}
+%\item For example, $\mathfrak{p}=110011$ is not a Riordan pattern: in this case ${\cal{R}^{[\bar{\mathfrak{p}]}}}$ is a Riordan array while  ${\cal{R}^{[\mathfrak{p}]}}$ is not.
+\end{itemize}
+\begin{enumerate}
+\item {\small D. Merlini and R. Sprugnoli. Algebraic aspects of some Riordan arrays related to binary words avoiding a pattern.
+{\em Theoretical Computer Science}, 412 (27), 2988-3001, 2011.}
+\end{enumerate}
+
+\end{frame}
+
+
+%\begin{frame}\frametitle{Theorem 1}
+%The matrices ${\cal{R}^{[\mathfrak{p}]}}$ and
+%${\cal{R}^{[\bar{\mathfrak{p}]}}}$ are both Riordan arrays
+%${\cal{R}^{[\mathfrak{p}]}}=(d^{[\mathfrak{p}]}(t),h^{[\mathfrak{p}]}(t))$
+% and ${\cal{R}^{[\bar{\mathfrak{p}]}}}=(d^{[\bar{\mathfrak{p}}]}(t),h^{[\bar{\mathfrak{p}}]}(t))$
+%if and only if  $\mathfrak{p}$ is a Riordan pattern. Moreover we have:
+%\begin{alertblock}{ }
+%$$d^{[\mathfrak{p}]}(t)=d^{[\bar{\mathfrak{p}}]}(t)=
+%[x^0]F\left(x,\dfrac{t}{x}\right)=\dfrac{1}{2\pi i}\displaystyle\oint{F\left(x,\dfrac{t}{x}\right)\dfrac{dx}{x}}
+%$$
+%and {\tiny $$h^{[\mathfrak{p}]}(t)={1- \sum_{i =
+%0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,1}t^{i+1}-
+%\sqrt{(1-\sum_{i=0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,1}t^{i+1})^2
+%- 4\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,0}t^{i+1}(\sum_{i
+%= 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,2}t^{i+1}+1)} \over
+%2(\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,2}t^{i+1}+1)} $$}
+%\end{alertblock}
+%\end{frame}
+
+
+\begin{frame}\frametitle{Theorem 1: the case $n_1^{[\mathfrak{p}]}-n_0^{[\mathfrak{p}]}=1$}
+\begin{alertblock}{ }
+The matrices ${\cal{R}^{[\mathfrak{p}]}}$ and
+${\cal{R}^{[\bar{\mathfrak{p}]}}}$ are both Riordan arrays
+${\cal{R}^{[\mathfrak{p}]}}=(d^{[\mathfrak{p}]}(t),h^{[\mathfrak{p}]}(t))$
+ and ${\cal{R}^{[\bar{\mathfrak{p}]}}}=(d^{[\bar{\mathfrak{p}}]}(t),h^{[\bar{\mathfrak{p}}]}(t))$
+if and only if  $\mathfrak{p}$ is a Riordan pattern.
+\end{alertblock}
+By specializing this result  to the cases
+$|n_1^{\mathfrak{p}}-n_0^{\mathfrak{p}}|\in \{0,1\}$ and by
+setting
+$C^{[\mathfrak{p}]}(t)=C^{[\mathfrak{p}]}(\sqrt{t},\sqrt{t})=\sum_{i
+\geq 0}c_{2i}t^i,$ we have:
+\begin{alertblock}{ }
+$$d^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t)
+\over \sqrt{C^{[\mathfrak{p}]}(t)^2-4tC^{[\mathfrak{p}]}(t)(C^{[\mathfrak{p}]}(t)-t^{n_0^{\mathfrak{p}}})}}, $$
+
+$$h^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t) -\sqrt{C^{[\mathfrak{p}]}(t)^2-4tC^{[\mathfrak{p}]}(t)(C^{[\mathfrak{p}]}(t)-t^{n_0^{\mathfrak{p}}})}
+\over 2 C^{[\mathfrak{p}]}(t)}.$$
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}\frametitle{Theorem 1: the case $n_1^{[\mathfrak{p}]}-n_0^{[\mathfrak{p}]}=0$}
+\begin{alertblock}{ }
+$$d^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t)
+\over \sqrt{( C^{[\mathfrak{p}]}(t)+t^{n_0^{\mathfrak{p}}})^2-4tC^{[\mathfrak{p}]}(t)^2}}, $$
+
+$$h^{[\mathfrak{p}]}(t)=
+{C^{[\mathfrak{p}]}(t)+ t^{n_0^{\mathfrak{p}}} - \sqrt{( C^{[\mathfrak{p}]}(t)+t^{n_0^{\mathfrak{p}}})^2-4tC^{[\mathfrak{p}]}(t)^2} \over 2
+C^{[\mathfrak{p}]}(t)}.$$
+\end{alertblock}
+\end{frame}
+
+\begin{frame}\frametitle{Theorem 1: the case $n_0^{[\mathfrak{p}]}-n_1^{[\mathfrak{p}]}=1$}
+\begin{alertblock}{ }
+$$d^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t)
+\over \sqrt{C^{[\mathfrak{p}]}(t)^2-4tC^{[\mathfrak{p}]}(t)(C^{[\mathfrak{p}]}(t)-t^{n_1^{\mathfrak{p}}})}}, $$
+
+$$h^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t) -\sqrt{C^{[\mathfrak{p}]}(t)^2-4tC^{[\mathfrak{p}]}(t)(C^{[\mathfrak{p}]}(t)-t^{n_1^{\mathfrak{p}}})}
+\over 2 (C^{[\mathfrak{p}]}(t)- t^{n_1^{\mathfrak{p}}})}.$$
+\end{alertblock}
+\end{frame}
+
+
+
+%\begin{frame}\frametitle{Theorem 1 -b-}
+%... where  $\delta_{i,j}$ is the Kronecker delta,
+%$$\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,0}t^{i}=\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} c_{2i}t^{i}-
+%\delta_{-1,n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}t^{n_1^{\mathfrak{p}}-1}, $$
+%$$\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,1}t^{i}=-\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} c_{2(i+1)}t^{i}-
+%\delta_{0,n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}t^{n_1^{\mathfrak{p}}-1}, $$
+%$$\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} \alpha_{i,2}t^{i}=\sum_{i = 0}^{n_1^{\mathfrak{p}}-1} c_{2(i+1)}t^{i}-
+%\delta_{1,n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}t^{n_1^{\mathfrak{p}}-1},$$ and the coefficients $c_i$ are given by the autocorrelation vector
+%of $\mathfrak{p}.$
+% An analogous formula holds for $h^{[\bar{\mathfrak{p}}]}(t)$.
+%\end{frame}
+
+
+
+
+
+\begin{frame}\frametitle{A Lemma}
+
+ Let $\mathfrak{p}$ be  a Riordan pattern. Then the Riordan array ${\cal{R}^{[\mathfrak{p}]}}$ is characterized by the  $A$-matrix
+defined by the following relation:
+\begin{alertblock}{ }
+$$R_{n+1,k+1}^{[\mathfrak{p}]}=R_{n,k}^{[\mathfrak{p}]}
++R_{n+1,k+2}^{[\mathfrak{p}]}-R_{n+1-n_1^{\mathfrak{p}},k+1+n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}^{[\mathfrak{p}]} +$$
+$$- \sum_{i\geq 1} c_{2i}\left(  R_{n+1-i,k+1}^{[\mathfrak{p}]} -R_{n-i,k}^{[\mathfrak{p}]} -R_{n+1-i,k+2}^{[\mathfrak{p}]} \right),$$
+where  the  $c_i$ are given by the autocorrelation vector of
+$\mathfrak{p}.$
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}\frametitle{The $A$-matrix corresponding to a Riordan pattern}
+\begin{columns}
+\begin{column}{5cm}
+\begin{figure}[h]\centering
+  \psset{unit=0.8cm}
+  \begin{pspicture}(0,0)(4,7)
+  \showgrid
+\pscircle[fillstyle=solid,fillcolor=black](2,1){0.15}
+\rput(3,1){\circlenode{A}{1}}
+\rput(1,2){\circlenode[fillstyle=solid]{B}{1}}
+\rput(2,2){\circlenode[fillstyle=solid,fillcolor=gray]{C}{$c_2$}}
+\rput(3,2){\circlenode[fillstyle=solid]{D}{$c_2$}}
+\rput(1,3){\circlenode[fillstyle=solid]{E}{$c_2$}}
+\rput(2,3){\circlenode[fillstyle=solid,fillcolor=gray]{F}{$c_4$}}
+\rput(3,3){\circlenode[fillstyle=solid]{G}{$c_4$}}
+\rput(1,4){\circlenode[fillstyle=solid]{E1}{$c_4$}}
+\rput(2,4){\circlenode[fillstyle=solid,fillcolor=gray]{F1}{$c_6$}}
+\rput(3,4){\circlenode[fillstyle=solid]{G1}{$c_6$}}
+\dotnode(1,4.8){E3} \dotnode(2,4.8){F2} \dotnode(3,4.8){G2}
+\dotnode(1,5.3){E3} \dotnode(2,5.3){F3} \dotnode(3,5.3){G3}
+%\dotnode(1,6){E4} \dotnode(2,6){F4}
+\rput(3,6){\circlenode[fillstyle=solid]{H}{$c_{s}$}}
+\rput(2,6){\circlenode[fillstyle=solid,fillcolor=gray]{H}{$c_{s}$}}
+\rput(1,6){\circlenode[fillstyle=solid]{H}{$c_{q}$}}
+ \end{pspicture}
+\end{figure}
+\end{column}
+\begin{column}{5cm} The coefficients in the gray circles are negative,  $s=q+2.$ Moreover, we have to consider
+the contribution of
+$-R_{n+1-n_1^{\mathfrak{p}},k+1+n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}^{[\mathfrak{p}]}.$
+\end{column}
+\end{columns}
+\end{frame}
+
+
+
+
+\begin{frame}\frametitle{The $A$-matrix  for  $\mathfrak{p}=10101$}
+From
+{\small $C^{[\mathfrak{p}]}(x,y)=1+xy+x^2y^2$} and {\small $-R_{n+1-n_1^{\mathfrak{p}},k+1+n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}^{[\mathfrak{p}]}={\red -R_{n-2,k}^{[\mathfrak{p}]}}$}
+ we have {\small $$Q(t)=1, \quad  P^{[0]}(t)= P^{[1]}(t)=1-t+t^2$$ }
+ \vspace{-0.5cm}
+\begin{figure}[h]\centering
+  \psset{unit=0.7cm}
+  \begin{pspicture}(0,0)(4,5)
+  \showgrid
+\pscircle[fillstyle=solid,fillcolor=black](2,1){0.15}
+\rput(3,1){\circlenode{A}{1}}
+\rput(1,2){\circlenode[fillstyle=solid]{B}{1}}
+\rput(2,2){\circlenode[fillstyle=solid,fillcolor=gray]{C}{$c_2$}}
+\rput(3,2){\circlenode[fillstyle=solid]{D}{$c_2$}}
+\rput(1,3){\circlenode[fillstyle=solid]{E}{$c_2$}}
+\rput(2,3){\circlenode[fillstyle=solid,fillcolor=gray]{F}{$c_4$}}
+\rput(3,3){\circlenode[fillstyle=solid]{G}{$c_4$}}
+\rput(1,4){\circlenode[fillstyle=solid]{E1}{{\red $c_4$}}}
+ \end{pspicture}
+\end{figure}
+{\tiny
+ $$A(t) =\underset{i\geq 0}{\displaystyle\sum}t^iA(t)^{-i}P^{[i]}(t)+tA(t)Q(t)=1-t+t^2+tA(t)^{-1}(1-t+t^2)+tA(t)$$
+$$A(t)={1-t+t^2-\sqrt{1+2t-5t^2+6t^2-3t^4} \over 2(1-t)}=1+t+3t^3-3t^4+12t^5-30t^6+93t^7-282t^8 +O(t^9)$$
+}
+\end{frame}
+
+\begin{frame}\frametitle{$\mathfrak{p}= 10101$ (the lower triangle)}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & 1 & & & & & \\
+1 & 2 & 1 & & &  & \\
+2 & 6& 3 & 1 & & & \\
+3 & {\bf\color{red}18} & {\bf\color{green}9} & {\bf\color{red}4} & 1 & & \\
+4 & {\bf\color{red}60} & {\bf\color{green}30} & {\bf\color{red}13} & 5 & 1& \\
+5 & 204 & {\bf\color{blue}102} & {\bf\color{red}46} & 18 & 6 & 1 \\
+\end{array}
+$$
+{\small
+$$ \Ra^{[\mathfrak{p}]} \left({1+t+t^2 \over \sqrt{1-2t-5t^2-6t^3-3t^4}},
+{1+t+t^2-\sqrt{1-2t-5t^2-6t^3-3t^4} \over 2(1+t+t^2)} \right)
+$$
+}
+\end{frame}
+
+
+
+\begin{frame}\frametitle{The $A$-matrix  for  $\mathfrak{p}=01010$}
+From  {\small $C^{[\mathfrak{p}]}(x,y)=1+xy+x^2y^2$}
+and {\small $-R_{n+1-n_1^{\mathfrak{p}},k+1+n_0^{\mathfrak{p}}-n_1^{\mathfrak{p}}}^{[\mathfrak{p}]}={\red -R_{n-1,k+2}^{[\mathfrak{p}]}}$}
+we have {\small $$Q(t)=1, \quad  P^{[0]}(t)=1-t+t^2, P^{[1]}(t)=1-t, P^{[2]}(t)=1$$}
+\vspace{-0.5cm}
+\begin{figure}[h]\centering
+  \psset{unit=0.7cm}
+  \begin{pspicture}(0,0)(4,5)
+  \showgrid
+\pscircle[fillstyle=solid,fillcolor=black](2,1){0.15}
+\rput(3,1){\circlenode{A}{1}}
+\rput(1,2){\circlenode[fillstyle=solid]{B}{1}}
+\rput(2,2){\circlenode[fillstyle=solid,fillcolor=gray]{C}{$c_2$}}
+\rput(3,2){\circlenode[fillstyle=solid]{D}{$c_2$}}
+\rput(1,3){\circlenode[fillstyle=solid]{E}{$c_2$}}
+\rput(2,3){\circlenode[fillstyle=solid,fillcolor=gray]{F}{$c_4$}}
+\rput(3,3){\circlenode[fillstyle=solid]{E1}{{\red $c_4$}}}
+\rput(1,4){\circlenode[fillstyle=solid]{E1}{$c_4$}}
+ \end{pspicture}
+\end{figure}
+{\tiny
+ $$A(t) =\underset{i\geq 0}{\displaystyle\sum}t^iA(t)^{-i}P^{[i]}(t)+tA(t)Q(t)=1-t+t^2+tA(t)^{-1}(1-t)+t^2A(t)^{-2}+tA(t)$$
+$$A(t)=1+t+{t}^{2}+2{t}^{4}-{t}^{6}+9{t}^{7}-14{t}^{8}+9{t}^{9}+44
+{t}^{10}-162{t}^{11}+282{t}^{12}-54{t}^{13}+
+O \left( {t}^{14} \right)
+$$
+}
+\end{frame}
+
+\begin{frame}\frametitle{$\mathfrak{p}= 01010$ (the upper triangle)}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & 1 & & & & & \\
+1 & 2 & 1 & & &  & \\
+2 & {\bf\color{red}6} & 3 & 1 & & & \\
+3 & {\bf\color{red}18} & {\bf\color{green}10} & 4 & 1& & \\
+4 & {\bf\color{red}60} & {\bf\color{green}32} & {\bf\color{red}15} & 5 & 1&  \\
+5 & 204 & {\bf\color{blue}109} & {\bf\color{red}52} & 21 & 6 &1 \\
+\end{array}
+$$
+{\small
+$$ \Ra^{[\mathfrak{p}]}\left({1+t+t^2 \over \sqrt{1-2t-5t^2-6t^3-3t^4}},
+{1+t+t^2-\sqrt{1-2t-5t^2-6t^3-3t^4} \over 2(1+t)} \right)
+$$
+}
+\end{frame}
+
+
+%\begin{frame}\frametitle{Remark}
+%\begin{itemize}
+%\item
+%In general, the Riordan arrays for binary words avoiding  $\mathfrak{p}$ are characterized by a complex $A$-sequence, while the $A$-matrix is quite simple.
+%However, the presence of negative coefficients leads to  non trivial combinatorial interpretations. \pause
+%\item S. Bilotta, D. Merlini,  E. Pergola, R. Pinzani. Pattern $1^{j+1}0^j$ avoiding binary words. \textit{Fundamenta Informaticae}, 117 (1-4), 35-55, 2012.
+%\end{itemize}
+%\end{frame}
+
+
+
+\begin{frame}\frametitle{Formulas relative to whole classes of patterns}
+{\tiny
+\begin{itemize}
+\item $\mathfrak{p}=1^{j+1}0^j$
+$$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+4t^{j+1}}}, \quad h^{[\mathfrak{p}]}(t)={1 -\sqrt{1-4t+4t^{j+1}} \over 2 }$$
+\item $\mathfrak{p}=0^{j+1}1^j$
+$$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+4t^{j+1}}}, \quad h^{[\mathfrak{p}]}(t)={1 -\sqrt{1-4t+4t^{j+1}} \over 2(1-t^j) }$$
+\item $\mathfrak{p}=1^{j}0^j$ and $\mathfrak{p}=0^{j}1^j$
+$$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+2t^j+t^{2j}}}, \quad h^{[\mathfrak{p}]}(t)={{1+t^j -\sqrt{1-4t+2t^j+t^{2j}} } \over 2 }$$
+\item $\mathfrak{p}=(10)^j1$
+$$d^{[\mathfrak{p}]}(t)={
+\sum_{i=0}^j t^i \over \sqrt{1-2\sum_{i=1}^jt^i-3 \left(
+\sum_{i=1}^j t^i \right)^2}}, \quad
+h^{[\mathfrak{p}]}(t)={\sum_{i=0}^jt^i
+-\sqrt{1-2\sum_{i=1}^jt^i-3\left( \sum_{i=1}^j t^i \right)^2}
+\over 2 \sum_{i=0}^jt^i}$$
+\item
+$\mathfrak{p}=(01)^j0$
+$$d^{[\mathfrak{p}]}(t)={
+\sum_{i=0}^j t^i \over \sqrt{1-2\sum_{i=1}^jt^i-3 \left( \sum_{i=1}^j t^i \right)^2}},
+\quad h^{[\mathfrak{p}]}(t)={\sum_{i=0}^jt^i -\sqrt{1-2\sum_{i=1}^jt^i-3\left( \sum_{i=1}^j t^i \right)^2} \over 2 \sum_{i=0}^{j-1}t^i}.$$
+
+\end{itemize}
+}
+\end{frame}
+
+
+
+\begin{frame}\frametitle{}
+\begin{itemize}
+\item
+The enumeration of the set of binary words avoiding a pattern, without the restriction
+$|w_0|\leq |w_1|,$ gives
+a rational bivariate generating function for the sequence $F^{[\mathfrak{p}]}_n=\sum_{k=0}^nF_{n,k}^{[\mathfrak{p}]}.$
+\item When we consider the additional restriction that the words have no more 0's then 1's, then the language is no longer regular and the enumeration of the language is more difficult.
+ \item By using the previous results  and the fundamental theorem of Riordan arrays:
+$$\sum_{k=0}^n d_{n,k}f_k=[t^n]d(t)f(h(t)) $$
+we obtain many {\bf \red new algebraic generating functions} expressed in
+ terms of the autocorrelation polynomial of  $\mathfrak{p}.$
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}\frametitle{Enumerating $\mathfrak{L}^{[\mathfrak{p}]}$ with $\mathfrak{p}= 10101$}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & 1 & & & & & \\
+1 & 2 & 1 & & &  & \\
+2 & 6& 3 & 1 & & & \\
+3 & {\bf\color{red}18} & {\bf\color{green}9} & {\bf\color{red}4} & 1 & & \\
+4 & {\bf\color{red}60} & {\bf\color{green}30} & {\bf\color{red}13} & 5 & 1& \\
+5 & 204 & {\bf\color{blue}102} & {\bf\color{red}46} & 18 & 6 & 1 \\
+\end{array}
+$$
+{\small
+$$
+S^{[\mathfrak{p}]}(t)={d^{[\mathfrak{p}]}(t) \over 1-h^{[\mathfrak{p}]}(t)}=
+{2(1+t+t^2) \over 1-3t-3t^2+\sqrt{1-2t-5t^2-6t^3-3t^4}}=
+$$
+$$ =1+3t+10t^2+32t^3+109t^4+377t^5+O(t^6) $$
+}
+\end{frame}
+
+
+\begin{frame}{Theorem 2 -a- {\tiny [Mer14]}}
+Let $\mathfrak{p}$ be  a Riordan pattern and $S^{[\mathfrak{p}]}(t)=\sum_{n\geq 0}S_n^{[\mathfrak{p}]}t^n$ the generating function enumerating,
+according to the number of 1, the language $\mathfrak{L}^{[\mathfrak{p}]}\subset \{0,1\}^*$ of binary words avoiding $\mathfrak{p}$  with the restriction
+$|w_0|\leq |w_1|$:
+\begin{alertblock}{ }
+{\tiny
+{\color{red} $n_1^{\mathfrak{p}}=n_0^{\mathfrak{p}}+1$}
+$$S^{[\mathfrak{p}]}(t)={2C^{[\mathfrak{p}]}(t)
+\over \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+4t^{n_1^{\mathfrak{p}}}}\left(1+  \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+4t^{n_1^{\mathfrak{p}}}} \right)} $$
+{\color{red} $n_0^{\mathfrak{p}}=n_1^{\mathfrak{p}}+1$}
+$$S^{[\mathfrak{p}]}(t)={2C^{[\mathfrak{p}]}(t)(C^{[\mathfrak{p}]}(t)-t^{n_1^{\mathfrak{p}}} )
+\over \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+4t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)}
+\left(C^{[\mathfrak{p}]}(t)-2t^{n_1^{\mathfrak{p}}}+ \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+4t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)} \right) } $$
+}\end{alertblock}
+ \end{frame}
+
+
+%\begin{frame}{Theorem 2 -b-}
+%\begin{alertblock}{ }
+%{\tiny
+%\begin{itemize}
+%\item $n_1^{\mathfrak{p}}=n_0^{\mathfrak{p}}:$
+%$$S^{[\mathfrak{p}]}(t)={2C^{[\mathfrak{p}]}(t)^2
+%\over \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+2t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)+t^{2n_0^{\mathfrak{p}}}}} \Big/ $$
+%$$\left(C^{[\mathfrak{p}]}(t)-t^{n_0^{\mathfrak{p}}}+ \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+2t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)+t^{2n_0^{\mathfrak{p}}}} \right)$$
+%\end{itemize}
+%}\end{alertblock}
+% \end{frame}
+
+
+
+\begin{frame}{Theorem 2 -b-}
+\begin{varalertblock}[11cm]{ }
+{\tiny
+{\color{red} $n_1^{\mathfrak{p}}=n_0^{\mathfrak{p}}$}
+$$S^{[\mathfrak{p}]}(t)=$$
+$$={2C^{[\mathfrak{p}]}(t)^2
+\over \sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+2t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)+t^{2n_0^{\mathfrak{p}}}}
+\left(C^{[\mathfrak{p}]}(t)-t^{n_0^{\mathfrak{p}}}+\sqrt{ (1-4t)C^{[\mathfrak{p}]}(t)^2+2t^{n_0^{\mathfrak{p}}}C^{[\mathfrak{p}]}(t)+t^{2n_0^{\mathfrak{p}}}} \right)} $$}
+\end{varalertblock}
+\begin{itemize}
+\item Many other extractions and statistic on the languages
+$\mathfrak{L}^{[\mathfrak{p}]}$ can be found by
+manipolating the bivariate generating function of the Riordan array:
+$$\sum_{n,k \geq 0}R_{n,k}^{[\mathfrak{p}]}t^nw^k={d^{[\mathfrak{p}]}(t) \over 1-wh^{[\mathfrak{p}]}(t)}$$
+\end{itemize}
+ \end{frame}
+
+
+
+%R_{n-2,k}^{[\mathfrak{p}]}}
+
+
+
+\begin{frame}{Enumerating $\mathfrak{L}^{[\mathfrak{p}]}$ for whole classes of patterns}
+\tiny
+\begin{itemize}
+\item $\mathfrak{p}=1^{j+1}0^j$
+$$ S^{[\mathfrak{p}]}(t)={2 \over \sqrt{1-4t+4t^{j+1}}\left(1+ \sqrt{1-4t+4t^{j+1}}\right) }$$
+\item $\mathfrak{p}=0^{j+1}1^j$
+$$ S^{[\mathfrak{p}]}(t)={2(1-t^j) \over \sqrt{1-4t+4t^{j+1}} \left(1+  \sqrt{1-4t+4t^{j+1}}\right)}$$
+\item $\mathfrak{p}=1^{j}0^j$ and $\mathfrak{p}=0^{j}1^j$
+$$ S^{[\mathfrak{p}]}(t)={2 \over \sqrt{1-4t+2t^j+t^{2j}} \left(1-t^j+\sqrt{1-4t+2t^j+t^{2j}}  \right)}$$
+\item $\mathfrak{p}=(10)^j1$
+$$S^{[\mathfrak{p}]}(t)={
+2(\sum_{i=0}^j t^i)^2 \over \sqrt{1-2\sum_{i=1}^jt^i-3 \left( \sum_{i=1}^j t^i \right)^2}
+\left(1+ \sqrt{1-2\sum_{i=1}^jt^i-3 \left( \sum_{i=1}^j t^i \right)^2}\right)}$$
+\item $\mathfrak{p}=(01)^j0$
+$$S^{[\mathfrak{p}]}(t)={2\sum_{i=0}^j t^i\sum_{i=0}^{j-1} t^i
+\over
+\sqrt{1-2\sum_{i=1}^jt^i-3 \left( \sum_{i=1}^j t^i \right)^2} \left(\sum_{i=1}^{j-1} t^i-t^j+\sqrt{1-2\sum_{i=1}^jt^i-3 \left( \sum_{i=1}^j t^i \right)^2}\right) }$$
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Conclusions}
+\begin{itemize}
+\item {\blue  $A$-matrix and lattice paths}:
+\begin{itemize}
+\item the model allows many kind of steps;
+\item it is easy to introduce coloured steps;
+\item other models can be possibly treated in terms of Riordan arrays by making particular transformations.
+\end{itemize} \pause
+\item {\blue $A$-matrix and words (or paths!) avoiding a pattern}:
+\begin{itemize}
+\item the approach allows to find explicit generating functions for the languages avoiding a Riordan pattern,  with the restriction
+$|w_0|\leq |w_1|$; the functions are defined in terms of the autocorrelation polynomial of  $\mathfrak{p};$
+\item the presence of negative coefficients leads to non trivial combinatorial interpretations.
+\end{itemize}  \pause
+\item {\bf\red $A$-matrix and ?}
+\end{itemize}
+\end{frame}
+
+
+\end{document}
+
+
+
+*********************************************************************************
+*********************************************************************************
+
+\begin{frame}{}
+
+ \end{frame}
+
+
+
+
+
+
+\begin{frame}\frametitle{An example with $\mathfrak{p}=00011$}
+\begin{columns}
+\begin{column}{5cm}
+$$
+\begin{array}{c|cccccc}
+n/k  & 0 & 1 & 2 & 3 & 4 &5   \\ \cline{1-7}
+0 & 1 & & & & & \\
+1 & 2 & 1 & & &  & \\
+2 &  6& 3 & 1 & & & \\
+3 & 18 & 10 & {\bf\color{green}4} & 1 & & \\
+4 & {\bf\color{blue}58} & 32 & 15 & 5 & 1&  \\
+5 & 192 & {\bf\color{red}106} & {\bf\color{blue}52} & 21 & 6 &1
+\end{array}
+$$
+\end{column}
+\begin{column}{5cm}
+$$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+4t^3}}$$
+$$ h^{[\mathfrak{p}]}(t)={1 -\sqrt{1-4t+4t^3} \over 2(1-t^2) }$$
+\end{column}
+\end{columns}
+\vspace{0,5cm}
+$${\bf\color{red} R_{n+1,k+1}^{[\mathfrak{p}]}}={\bf\color{blue}
+R_{n,k}^{[\mathfrak{p}]}} +{\bf\color{blue}
+R_{n+1,k+2}^{[\mathfrak{p}]}}-{\bf\color{green}R_{n-1,k+2}^{[\mathfrak{p}]}}.$$
+\end{frame}
+
+\begin{frame}\frametitle{The $A$-sequence for $\mathfrak{p}=00011$}
+\begin{itemize}
+
+\item For
+ $\mathfrak{p}=00011$, we
+find after setting $R(t)=\sqrt{1+4t^4-4t^3}$: {\tiny
+$$
+A(t)=
+{\left(2t^3-t^2-t-1-(t^2+t+1)R(t)\right)\left(2t^3-\sqrt{2}\sqrt{2t^6+8t^4-12t^3+4-(4-4t^3)R(t)}
+\right) \over 8t^4(t-1)(t+1) }
+$$}
+{\tiny
+$$=1+t+t^2+t^4+t^5+2t^7+t^8-t^9+5t^{10}-t^{11}-4t^{12}+16t^{13}-14t^{14}-8t^{15}+57t^{16}-83t^{17}+15t^{18}+197t^{19}+O(t^{20}). $$} \pause
+\item
+In general, the Riordan arrays for binary words avoiding  $\mathfrak{p}$ are characterized by a complex $A$-sequence, while the $A$-matrix is quite simple.
+However, the presence of negative coefficients leads to  non trivial combinatorial interpretations. \pause
+\item[BMPP12] S. Bilotta, D. Merlini,  E. Pergola, R. Pinzani. Pattern $1^{j+1}0^j$ avoiding binary words. \textit{Fundamenta Informaticae}, 117 (1-4), 35-55, 2012.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+Title: A survey on Riordan arrays
+
+Historically, there exist two versions of the Riordan array concept. The older one (better known as \textit{recursive matrix} and introduced by Barnabei, Brini and Nicoletti)
+consists of  bi-infinite matrices, deals with formal Laurent series and has been mainly used to study algebraic properties
+of such matrices. The more recent  version consists of infinite, lower triangular arrays, deals with formal power series
+and has been used to study combinatorial problems.
+The name \textit{Riordan arrays} has been
+coined  in 1991 by Shapiro, Getu, Woan and Woodson  with the aim of defining
+ a class of infinite lower triangular arrays with
+properties analogous to those of the Pascal triangle. This concept has been
+successively  studied by Sprugnoli
+in the context of the computation of combinatorial sums. Some
+other important aspects of the theory have been studied later by Merlini, Sprugnoli and Verri and
+the literature about Riordan arrays is vast and still growing.
+After describing the  classical properties about this concept, in this talk we present some recent results concerning
+Riordan arrays related to binary words avoiding a  pattern $\mathfrak{p}$ and show  that every Riordan array induces
+two characteristic combinatorial identities in three parameters $n, k, m \in \Z$ which are valid in the bi-infinite realm of recursive matrices.
+
+
+
