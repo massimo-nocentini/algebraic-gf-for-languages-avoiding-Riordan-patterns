@@ -97,51 +97,16 @@ $$
 $1$ and their correlation polynomials.}
 \end{table}
 
-
-
 The name \textit{Riordan} in the above definition is due to the connection with
-the well-known concept of \textit{Riordan arrays}.  We briefly recall that a
-Riordan array is an infinite lower triangular array  $(d_{n,k} )_{n,k \in
-\mathbb{N}},$ defined by a pair of formal power series $(d(t),h(t)),$ such that
-$d(0)\neq 0, h(0)=0, h^\prime(0)\neq0$ and the generic element $d_{n,k}$ is the
-coefficient of monomial $t^{n}$ in the series expansion of $d(t)h(t)^{k}$, formally
-\begin{displaymath}
-    d_{n,k}=[t^n]d(t)h(t)^k, \qquad n,k \geq 0
-\end{displaymath}
-where $d_{n,k}=0$ for $k>n.$ These arrays were introduced in
-\citep{SHAPIRO1991229}, with the aim of defining a class of infinite lower
-triangular arrays with properties analogous to those of the Pascal triangle and
-since then they have attracted, and continue to attract, a lot of attention in
-the literature. Some of their properties  and recent applications can be found
-in \citep{LUZON201475,MRSV97}. In particular, we recall that the bivariate generating
-function enumerating the sequence $(d_{n,k} )_{n,k \in\mathbb{N}}$ is
-\begin{equation}
-    \label{bgf}
-    R(t,w) = \sum_{n,k \in\mathbb{N}}{d_{n,k} t^n w^k} = {d(t) \over 1-wh(t)}
-\end{equation}
-
-An important property of Riordan array concerns the computation of
-combinatorial sums.  In particular we have the following result (see, e.g.,
-\citep{LUZON2012631,Merlini:2009:CSI:2653507.2654195,SPRUGNOLI1994267}):
-\begin{equation}
-    \label{somme}
-    \sum_{k=0}^n d_{n,k}f_k=[t^n]d(t)f(h(t))
-\end{equation}
-that is, every combinatorial sum involving a Riordan array can be computed by
-extracting the coefficient of $t^n$ from the series expansion of $d(t)f(h(t))$,
-where $f(t)=\mathcal{G}(f_k)=\sum_{k\geq 0}f_kt^k$ is the generating function of the
-sequence $(f_k)_{k \in\mathbb{N}}$ and the symbol $\mathcal{G}$ denotes the generating function
-operator. Due to its importance, relation (\ref{somme}) is often called the
-\textit{fundamental rule} of Riordan arrays.  Along the paper, the notation
-$(f_k)_{k}$ will be used as an abbreviation of $(f_k)_{k\in\mathbb{N}}.$
-
-Coming back to the languages $\mathfrak{L}^{[\mathfrak{p}]}\subset \{0,1\}^*$
-of binary words avoiding a pattern $\mathfrak{p}$, let
-$R_{n,k}^{[\mathfrak{p}]}$ be the number of words avoiding $\mathfrak{p}$ and
-having $n$ $1$-bits  and $n-k$  $0$-bits; additionally, let
+the well-known concept of \textit{Riordan arrays}, introduce in Chapter
+\ref{ch:backgrounds}. Consider the languages
+$\mathfrak{L}^{[\mathfrak{p}]}\subset \{0,1\}^*$ of binary words avoiding a
+pattern $\mathfrak{p}$ and let $R_{n,k}^{[\mathfrak{p}]}$ be the number of words
+avoiding $\mathfrak{p}$ and having $n$ $1$-bits  and $n-k$  $0$-bits;
+additionally, let
 $\mathcal{R}^{[\mathfrak{p}]}=\left(R_{n,k}^{[\mathfrak{p}]}\right)_{n,k\in\mathbb{N}}$
-the enclosing matrix. The following theorem, which is proved in \citep{MERLINI20112988},
-shows the importance of Riordan patterns:
+the enclosing matrix. The following theorem, which is proved in
+\citep{MERLINI20112988}, shows the importance of Riordan patterns:
 \begin{theorem}
 \label{main}
 Matrices ${\cal{R}^{[\mathfrak{p}]}}$ and ${\cal{R}^{[\bar{\mathfrak{p}]}}}$
@@ -496,7 +461,7 @@ just defined, respectively.
     Series developments for $S^{[1^{j+1}0^j]}(t)$ where $j\in \lbrace
     0,\ldots,8 \rbrace$, avoiding
     pattern $\mathfrak{p}=110$; moreover,
-    when $j=1$ the sequence corresponds to $A000225$ and
+    %when $j=1$ the sequence corresponds to $A000225$ and
     when $j=2$ the sequence corresponds to $A261058$.
 }
 \label{tbl:S1_j1:0_j}
@@ -722,15 +687,16 @@ respectively.
 
 Together with the decorator \verb|avoiding|
 \begin{margintable}[0.5cm]
-A \textit{decorator} is a function returning another function,
-usually applied as a function transformation using the \verb|\@wrapper| syntax.
+A \textit{decorator} is a function returning another function, usually applied
+as a function transformation using the \verb|@wrapper| syntax.
 
 The decorator syntax is merely syntactic sugar, the following two function
 definitions are semantically equivalent with respect to the
 \verb|staticmethod| decorator:
 \inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/decorator_snippet.py}
-Decorators provides metaprogramming capabilities and modularity; for example,
-a \textit{memoized} version of Fibonacci numbers recursion can be coded using the \verb|lru_cache| decorator: 
+Decorators provides metaprogramming capabilities and modularity; for example, a
+\textit{memoized} version of Fibonacci numbers recursion can be coded using the
+\verb|lru_cache| decorator: 
 \inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/fibonacci_rec_snippet.py}
 
 More about decorators can be found in
