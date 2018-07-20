@@ -1,7 +1,7 @@
 
 
 \section{Introduction}
-\label{sec:avoiding-RA-patterns:introduction}
+\label{sec:avoiding:riordan:patterns:introduction}
 
 
 In this paper we study the languages  $\mathfrak{L}^{[\mathfrak{p}]}\subset
@@ -186,15 +186,17 @@ Consequently, $F^{[\mathfrak{p}]}(t,1)$ and $F^{[\mathfrak{p}]}(t,t)$ count the
 words avoiding $\mathfrak{p}$ according to the number of $1$-bits  and to length
 of each word, respectively.
 
-Using the theory of Riordan arrays and the results in \citep{MERLINI20112988}, we give
-explicit algebraic generating functions enumerating the set of binary words
-avoiding a Riordan pattern with the restriction $|w|_0\leq |w|_1$ according to
-various parameters, in particular to the number of $1$-bits  and to the words length.
-Most of the corresponding sequences are new in the On-Line Encyclopedia of
-Integer Sequences\footnote{We attach a label $Axxxxxx$ to a
-sequence if it appears in the OEIS with that identifier.} (OEIS) \citep{OEIS};
-moreover, we also give explicit formulas for the coefficients of some
-particular patterns by providing algebraic and combinatorial proofs.
+Using the theory of Riordan arrays and the results in \citep{MERLINI20112988},
+we give explicit algebraic generating functions enumerating the set of binary
+words avoiding a Riordan pattern with the restriction $|w|_0\leq |w|_1$
+according to various parameters, in particular to the number of $1$-bits  and
+to the words length.  Most of the corresponding sequences are new in the
+On-Line Encyclopedia of Integer Sequences (\textit{OEIS} for short)
+\citep{OEIS}, which uses the convention to identify each sequence with a label
+of the form $Ax_{1}x_{2}x_{3}x_{4}x_{5}x_{6}$, where $x_{i}\in \lbrace
+0,\ldots,9 \rbrace$; moreover, we also give explicit formulas for the
+coefficients of some particular patterns by providing algebraic and
+combinatorial proofs.
 
 Finally, our results can be interpreted in the theory of paths and codes in
 light of the bijection among binary words and paths, which maps a $0$-bit to a
@@ -300,8 +302,8 @@ $$h^{[\mathfrak{p}]}(t)={C^{[\mathfrak{p}]}(t) -\sqrt{C^{[\mathfrak{p}]}(t)^2-4t
 \end{theorem}
 
 If $R^{[\mathfrak{p}]}(t,w)$ denotes the bivariate generating function of the
-Riordan array ${\cal{R}^{[\mathfrak{p}]}},$ as already mentioned in the
-\nameref{sec:introduction}, we have:
+Riordan array ${\cal{R}^{[\mathfrak{p}]}},$ as already mentioned in Section
+\ref{sec:avoiding:riordan:patterns:introduction}, we have:
 $$R^{[\mathfrak{p}]}(t,w)=\sum_{n,k\in\mathbb{N}} R_{n, k}^{[\mathfrak{p}]}t^n
 w^k={d^{[\mathfrak{p}]}(t) \over 1-wh^{[\mathfrak{p}]}(t)}$$ and Theorem
 \ref{teo1} allows us to state the following results.
@@ -426,11 +428,12 @@ $\mathfrak{p}=1^{j}0^{j}$ with $j=1$ we get a Riordan array
 ${\mathcal{R}^{[10]}} = \left(d^{[10]}(t), h^{[10]}(t)\right)$ such that
 \begin{displaymath} d^{[10]}(t)=\frac{1}{1-t} \quad \text{and} \quad
 h^{[10]}(t) = t, \end{displaymath} so the number $R_{n, 0}^{[10]}$ of words
-containing $n$ $1$-bits  and $n$ $0$-bits, avoiding pattern $\mathfrak{p}=10$, is
-$[t^{n}] d^{[10]}(t) = 1$ for $n\in\mathbb{N}$. If we consider the
+containing $n$ $1$-bits  and $n$ $0$-bits, avoiding pattern $\mathfrak{p}=10$,
+is $[t^{n}] d^{[10]}(t) = 1$ for $n\in\mathbb{N}$. If we consider the
 combinatorial interpretation of $R_{n,0}^{[\mathfrak{p}]}$ as lattice paths as
-illustrated in the last paragraph of \nameref{sec:introduction}, this
-corresponds to the fact that there is exactly one \emph{valley}-shaped path having $n$ steps of both
+illustrated in the last paragraph of Section
+\ref{sec:avoiding:riordan:patterns:introduction}, this corresponds to the fact
+that there is exactly one \emph{valley}-shaped path having $n$ steps of both
 kinds $\diagup$ and $\diagdown$, avoiding $\mathfrak{p}=10$ and terminating at
 coordinate $(2n, 0)$ for each $n\in\mathbb{N}$, formally the path $0^{n}1^{n}$.
 %for $n\in\mathbb{N}$.
@@ -472,11 +475,11 @@ where $Q(t)={1-4t+2t^{j+1}+4t^{j+2}-3t^{2j+2}}$.
 \end{itemize}
 \end{corollary}
 We observe that the case $\mathfrak{p}=(10)^j1$ in Corollary \ref{coroS}
-corresponds to the sequence studied in \citep{Bilotta2013CountingBW}; moreover, in
-\autoref{tbl:S1_j1:0_j}, \autoref{tbl:S0_j1:1_j}, \autoref{tbl:S0_j:1_j},
-\autoref{tbl:S10_j:1} and \autoref{tbl:S01_j:0} we report some series
-developments and some set of words related to the $S^{[\mathfrak{p}]}(t)$
-functions just defined, respectively.
+corresponds to the sequence studied in \citep{Bilotta2013CountingBW}; moreover,
+in Table \ref{tbl:S1_j1:0_j}, Table \ref{tbl:S0_j1:1_j}, Table
+\ref{tbl:S0_j:1_j}, Table \ref{tbl:S10_j:1} and Table \ref{tbl:S01_j:0} we
+report some series developments related to $S^{[\mathfrak{p}]}(t)$ functions
+just defined, respectively.
 
 % S tables {{{
 
@@ -643,10 +646,10 @@ $$ L^{[\mathfrak{p}]}(t)={2 t (t^{2j+2}-1)(t^{2j}-1)\over  \sqrt{Q(t)} (t^{2j+2}
 where $Q(t)={1-4t^2+2t^{2j+2}+4t^{2j+4}-3t^{4j+4}}$.
 \end{corollary}
 
-In \autoref{tbl:L1_j1:0_j}, \autoref{tbl:L0_j1:1_j}, \autoref{tbl:L0_j:1_j},
-\autoref{tbl:L10_j:1} and \autoref{tbl:L01_j:0} we report some series
-developments related to the $L^{[\mathfrak{p}]}(t)$ functions just defined,
-respectively.
+In Table \ref{tbl:L1_j1:0_j}, Table \ref{tbl:L0_j1:1_j}, Table
+\ref{tbl:L0_j:1_j}, Table \ref{tbl:L10_j:1} and Table \ref{tbl:L01_j:0} we
+report some series developments related to $L^{[\mathfrak{p}]}(t)$ functions
+just defined, respectively.
 
 % L tables {{{
 
@@ -900,7 +903,7 @@ where
             &\cup\{101001, 100101, 010101\}\cup\{101010\}
 \end{split}
 \end{displaymath}
-the same set of words shown in \autoref{tbl:S1_j1:0_j}.
+the same set of words shown in Table \ref{tbl:S1_j1:0_j}.
 
 \begin{corollary}
 \label{coro:0_j1_1_j}
@@ -1031,7 +1034,7 @@ cases it is required to perform $[u^{m}]\frac{2}{1-2u} = 2^{m+1}$ where
 $u=t^{2}$, as required.
 
 It is possible to state a combinatorial interpretation using an argument
-similar to the one given in the proof of Corollary \autoref{coro:1_j1_0_j}.
+similar to the one given in the proof of Corollary \ref{coro:1_j1_0_j}.
 Let $n=2m$, therefore a word $w$ needs to have $m+j$ $1$-bits, where $j\in
 \lbrace 0,\ldots,m \rbrace$; conversely, $w$ needs to have $n-m-j=m-j$ $0$-bits.
 Fixing $j$ in the given range, from the substring $0^{m-j}$ we select $i\in
