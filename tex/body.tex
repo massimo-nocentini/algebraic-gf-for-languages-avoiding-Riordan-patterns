@@ -1,24 +1,32 @@
 
 
+This chapter is an extended version of our paper
+\citep{Merlini:Nocentini:algebraic:gf:avoiding:patterns} that studies languages
+$\mathfrak{L}^{[\mathfrak{p}]}\subset \{0,1\}^*$ of binary words $w$ avoiding a
+given pattern $\mathfrak{p}$ such that $|w|_0\leq |w|_1$ for any $w\in
+\mathfrak{L}^{[\mathfrak{p}]},$ where  $|w|_0$ and $|w|_1$ correspond to the
+number of $1$-bits  and $0$-bits in the word $w$, respectively.  In particular,
+we concentrate on  patterns $\mathfrak{p}$ related to the concept of Riordan
+arrays. These languages are not regular and can be enumerated by algebraic
+generating functions corresponding to many integer sequences which are unknown
+in the OEIS.  We give explicit formulas for these generating functions
+expressed in terms of the autocorrelation polynomial of $\mathfrak{p}$ and also
+give explicit formulas for the coefficients of some particular patterns,
+algebraically and combinatorially.
+
 \section{Introduction}
 \label{sec:avoiding:riordan:patterns:introduction}
 
-
-In this paper we study the languages  $\mathfrak{L}^{[\mathfrak{p}]}\subset
-\{0,1\}^*$ of binary words avoiding a given binary pattern $\mathfrak{p}$,
-having the property that $|w|_0\leq |w|_1$ for any word $w\in
-\mathfrak{L}^{[\mathfrak{p}]},$ where  $|w|_0$ and $|w|_1$ correspond to the
-number of $1$-bits  and $0$-bits in the word $w$, respectively.  The notion of a
-pattern can be formalized in several ways and in this paper we consider
-\textit{factor patterns}, that is, patterns whose  letters must appear in an
-exact order and contiguously in the sequence under observation.  The set of
-binary words avoiding a pattern, without the restriction $|w|_0\leq |w|_1,$ is
-defined by a regular language and can be enumerated in terms of the number of
-$1$-bits  and $0$-bits  by using classical results  (see, e.g.,
-\citep{Guibas1980,GUIBAS1981183,Sedgewick:1996:IAA:227351}).
-However, when we consider the additional restriction
-that the words have no more $0$-bits  than $1$-bits, the language is no longer
-regular and enumerating it is a harder problem.
+The notion of a pattern can be formalized in several ways and in this paper we
+consider \textit{factor patterns}, that is, patterns whose  letters must appear
+in an exact order and contiguously in the sequence under observation.  The set
+of binary words avoiding a pattern, without the restriction $|w|_0\leq |w|_1,$
+is defined by a regular language and can be enumerated in terms of the number
+of $1$-bits  and $0$-bits  by using classical results  (see, e.g.,
+\citep{Guibas1980,GUIBAS1981183,Sedgewick:1996:IAA:227351}).  However, when we
+consider the additional restriction that the words have no more $0$-bits  than
+$1$-bits, the language is no longer regular and enumerating it is a harder
+problem.
 
 In this paper we are interested in \textit{Riordan patterns}, a concept which
 has been defined in \citep{MERLINI20112988} in terms of the \textit{autocorrelation
