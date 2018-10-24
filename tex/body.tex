@@ -707,8 +707,10 @@ Decorators provides metaprogramming capabilities and modularity; for example, a
 \verb|lru_cache| decorator: 
 \inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/fibonacci_rec_snippet.py}
 
+\iffalse
 More about decorators can be found in
 \citep{PEP318,Eckel:Decorators,Beazley:Py3Meta,Py3Decorators:wiki}.
+\fi
 
 \end{margintable}
 
@@ -748,7 +750,6 @@ length by definitions
 
 respectively, we justify the content of previous tables with the following computations
 
-\newpage
 \marginnote[2.7cm]{Proves the set of words already enumerated in the \textit{first}
 row of Table \ref{tbl:avoiding:sets:words}.}
 \begin{minted}[fontsize=\small]{python}
@@ -787,16 +788,16 @@ as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
     \left[\begin{array}{ccccccccccccc}1 &   &   &   &   &   &   &   &   &   &   &   &  \\  & 1 &   &   &   &   &   &   &   &   &   &   &  \\2 &   & 1 &   &   &   &   &   &   &   &   &   &  \\  & 2 &   & 1 &   &   &   &   &   &   &   &   &  \\4 &   & 2 &   & 1 &   &   &   &   &   &   &   &  \\  & 4 &   & 2 &   & 1 &   &   &   &   &   &   &  \\8 &   & 4 &   & 2 &   & 1 &   &   &   &   &   &  \\  & 8 &   & 4 &   & 2 &   & 1 &   &   &   &   &  \\16 &   & 8 &   & 4 &   & 2 &   & 1 &   &   &   &  \\  & 16 &   & 8 &   & 4 &   & 2 &   & 1 &   &   &  \\32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1 &   &  \\  & 32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1 &  \\64 &   & 32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1\end{array}\right]
 \end{displaymath}
 
+\begin{margintable}[2cm]
+Proves the series development in row $j=2$ of Table \ref{tbl:L1_j1:0_j}
+as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
+\end{margintable}
 \begin{minted}[fontsize=\small]{python}
 >>> M = group_by_length(l_domain, binary_words[J_index(2)])
 >>> rows_sums(M)
 [1, 1, 3, 4, 11, 15, 38, 55, 135, 201, 483, 736, 1742]
 >>> M
 \end{minted}
-\begin{margintable}[-2cm]
-Proves the series development in row $j=2$ of Table \ref{tbl:L1_j1:0_j}
-as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
-\end{margintable}
 \begin{displaymath}
     \left[\begin{array}{ccccccccccccc}1 &   &   &   &   &   &   &   &   &   &   &   &  \\  & 1 &   &   &   &   &   &   &   &   &   &   &  \\2 &   & 1 &   &   &   &   &   &   &   &   &   &  \\  & 3 &   & 1 &   &   &   &   &   &   &   &   &  \\6 &   & 4 &   & 1 &   &   &   &   &   &   &   &  \\  & 9 &   & 5 &   & 1 &   &   &   &   &   &   &  \\18 &   & 13 &   & 6 &   & 1 &   &   &   &   &   &  \\  & 29 &   & 18 &   & 7 &   & 1 &   &   &   &   &  \\58 &   & 44 &   & 24 &   & 8 &   & 1 &   &   &   &  \\  & 96 &   & 64 &   & 31 &   & 9 &   & 1 &   &   &  \\192 &   & 151 &   & 90 &   & 39 &   & 10 &   & 1 &   &  \\  & 325 &   & 228 &   & 123 &   & 48 &   & 11 &   & 1 &  \\650 &   & 524 &   & 333 &   & 164 &   & 58 &   & 12 &   & 1\end{array}\right]
 \end{displaymath}
