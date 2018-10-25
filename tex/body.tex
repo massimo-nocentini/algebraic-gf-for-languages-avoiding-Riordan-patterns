@@ -64,7 +64,7 @@ example, if $\mathfrak{p}= 10101$ then $\mathfrak{\bar{p}}=01010$, therefore
 $C^{[\mathfrak{p}]}(x,y)=C^{[\mathfrak{\bar{p}}]}(y,x)$.
 
 Addition of constraints to the nature of a pattern $\mathfrak{p}$ yields
-the following definition:
+the following
 \begin{definition}[Riordan pattern]
 \label{defrp}
 We say that $\mathfrak{p}=p_0\cdots p_{h-1}$ is a Riordan pattern if and only
@@ -411,7 +411,7 @@ kinds $\diagup$ and $\diagdown$, avoiding $\mathfrak{p}=10$ and terminating at
 coordinate $(2n, 0)$ for each $n\in\mathbb{N}$, formally the path $0^{n}1^{n}$.
 %for $n\in\mathbb{N}$.
 
-By applying Theorem \ref{teo2} to the same patterns as before, we get the following corollary.
+By applying Theorem \ref{teo2} to the same patterns as before we state the
 
 \begin{corollary}
 \label{coroS}
@@ -678,7 +678,7 @@ After the initial imports
         {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 }
 
-we introduce the definition \verb|words| to be a simple implementation of a word
+\noindent we introduce the definition \verb|words| to be a simple implementation of a word
 generator, in the sense of Python generator, inspired by a tableau schema. If
 exausted, \verb|words| yields all binary words that don't contain pattern
 \verb|avoiding|, using the given occurrences of \verb|ones| and \verb|zeros|,
@@ -840,7 +840,7 @@ $1$-bits, hence there is one padding for each set of inversions and there is no 
      \sum_{r=0}^{n}{\sum_{k=0}^{r}{{ {r}\choose{k}}}} = 2^{n+1}-1 = S_{n}^{[\mathfrak{p}]},
 \end{displaymath}
 as can be verified algebraically by extracting the coefficient of the generating function
-$$S^{[\mathfrak{p}]}(t)={1 \over 1-3t+2t^2}={2 \over 1-2t}-{1 \over 1-t}$$
+$\displaystyle S^{[\mathfrak{p}]}(t)={1 \over 1-3t+2t^2}={2 \over 1-2t}-{1 \over 1-t}$,
 as required.
 \end{proof}
 
@@ -894,10 +894,8 @@ $w = 1^{n}$ are suitable, hence there is one of them for each $n\in\mathbb{N}$.
 
 When $j=1$ the pattern to avoid is $\mathfrak{p}=001$, therefore we
 extract the $n$-th coefficient after instantiation of the corresponding
-generating function:
-\begin{displaymath}
-[t^{n}] S_{n}^{[\mathfrak{p}]}(t) = [t^{n}]\frac{1-t}{(1-2t)^{2}} = (n+2)2^{n-1}
-\end{displaymath}
+generating function
+$\displaystyle [t^{n}] S_{n}^{[\mathfrak{p}]}(t) = [t^{n}]\frac{1-t}{(1-2t)^{2}} = (n+2)2^{n-1} $,
 as required.
 
 We also provide a combinatorial interpretation of the theorem; first of all,
@@ -1117,7 +1115,7 @@ excluded and binomials ${ {2m+1-k}\choose{k} }$ are included, for $k\in \lbrace
     = \sum_{k=0}^{m}{{ {2m+2-k}\choose{k+1} }-{ {m+1}\choose{k+1} }}
 \end{displaymath}
 which equals $F_{2m+4}-2^{m+1} = L_{2m+1}^{[\mathfrak{p}]}$,
-completing the case for $n$ odd.
+completing the case for $n$~odd.
 \end{proof}
 
 \begin{corollary}
