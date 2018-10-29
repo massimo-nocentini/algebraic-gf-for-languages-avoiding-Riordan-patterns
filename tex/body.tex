@@ -71,9 +71,8 @@ We say that $\mathfrak{p}=p_0\cdots p_{h-1}$ is a Riordan pattern if and only
 if
 \begin{displaymath}
 C^{[\mathfrak{p}]}(x,y)=C^{[\mathfrak{\bar{p}}]}(y,x)=\sum_{i=0}^{\lfloor(h-1)/2\rfloor}c_{2i}x^iy^i,
-\quad \mbox{with} \quad |n_1^{[\mathfrak{p}]}-n_0^{[\mathfrak{p}]}|\in
-\left\{0,1 \right\}
 \end{displaymath}
+with $|n_1^{[\mathfrak{p}]}-n_0^{[\mathfrak{p}]}|\in \left\{0,1 \right\},$
 where $n_1^{[\mathfrak{p}]}$ and  $n_0^{[\mathfrak{p}]}$ correspond to the
 number of $1$-bits  and $0$-bits  in the pattern, respectively.
 \end{definition}
@@ -184,7 +183,9 @@ In particular, $d^{[\mathfrak{p}]}(t)$ is the generating function of paths which
 
 \begin{example}
 The Riordan pattern $\mathfrak{p}=10101$ entails the matrices
-
+shown in Table \ref{tbl:languages:avoding:Rpattern:F:R:R1}.
+\begin{table}
+\label{tbl:languages:avoding:Rpattern:F:R:R1}
 \begin{displaymath}
 {\mathcal{F}^{[\mathfrak{p}]}} =
 \left[\begin{array}{cccccccc}
@@ -196,9 +197,8 @@ The Riordan pattern $\mathfrak{p}=10101$ entails the matrices
 1 & 6 & 18 & 46 & 102 & 204 & 377 & 654\\
 1 & 7 & 24 & 67 & 163 & 354& 708 & 1324\\
 1 & 8 & 31 & 94 & 248 &580& 1245 &2490\\
-\end{array}\right],
+\end{array}\right]
 \end{displaymath}
-
 \begin{displaymath}
 {\mathcal{R}^{[\mathfrak{p}]}} =
 \left[\begin{array}{cccccccc}
@@ -210,9 +210,8 @@ The Riordan pattern $\mathfrak{p}=10101$ entails the matrices
 204 & 102 & 46 & 18 & 6 &1 & &\\
 708 & 354 & 163 & 67 & 24 & 7& 1 &\\
 2490 & 1245 &  580 &248 & 94 & 31 &  8 &1\\
-\end{array}\right] \quad \text{and}
+\end{array}\right]
 \end{displaymath}
-
 \begin{displaymath}
 {\mathcal{R}^{[\bar{\mathfrak{p}]}}} =
 \left[\begin{array}{cccccccc}
@@ -226,13 +225,12 @@ The Riordan pattern $\mathfrak{p}=10101$ entails the matrices
 2490 & 1324 &  654 &293 & 114 & 36 &  8 &1\\
 \end{array}\right]
 \end{displaymath}
-
-where ${\mathcal{F}_{n,k}^{[\mathfrak{p}]}} = {\mathcal{R}_{n,
+\caption{Matrices ${\mathcal{F}_{n,k}^{[\mathfrak{p}]}} = {\mathcal{R}_{n,
 n-k}^{[\bar{\mathfrak{p}]}}}$ if $k\leq n$ and
 ${\mathcal{F}_{n,k}^{[\mathfrak{p}]}} = {\mathcal{R}_{k,
-k-n}^{[\bar{\mathfrak{p}]}}}$ if $n\leq k$.
-
-
+k-n}^{[\bar{\mathfrak{p}]}}}$ if $n\leq k$ for the Riordan pattern
+$\mathfrak{p}=10101$.}
+\end{table}
 \end{example}
 
 \section{Riordan arrays for Riordan patterns}
@@ -375,7 +373,12 @@ $$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+4t^{j+1}}}, \quad h^{[\mathfrak{p}]
 $$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+4t^{j+1}}}, \quad h^{[\mathfrak{p}]}(t)={1 -\sqrt{1-4t+4t^{j+1}} \over 2(1-t^j) };$$
 
 \item $\mathfrak{p}=1^{j}0^j$ and $\mathfrak{p}=0^{j}1^j$ we have the Riordan array:
-$$ d^{[\mathfrak{p}]}(t)={1 \over \sqrt{1-4t+2t^j+t^{2j}}}, \quad h^{[\mathfrak{p}]}(t)={{1+t^j -\sqrt{1-4t+2t^j+t^{2j}} } \over 2 };$$
+\begin{displaymath}
+\begin{split}
+d^{[\mathfrak{p}]}(t)&={1 \over \sqrt{1-4t+2t^j+t^{2j}}}, \\
+h^{[\mathfrak{p}]}(t)&={{1+t^j -\sqrt{1-4t+2t^j+t^{2j}} } \over 2 };
+\end{split}
+\end{displaymath}
 
 \item $\mathfrak{p}=(10)^j1$ we have the Riordan array:
 \begin{displaymath}
@@ -669,43 +672,42 @@ just defined, respectively.
 
 % }}}
 
+\newpage
+
 \section{Code for enumeration and construction of Riordan arrays}
 
+\begin{margintable}[2cm]
+\inputminted[baselinestretch=0.8,fontsize=\footnotesize]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words_simple_snippet.py}
+\end{margintable}
+
 After the initial imports
-
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=2,lastline=8]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
-
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=2,lastline=8]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 \noindent we introduce the definition \verb|words| to be a simple implementation of a word
 generator, in the sense of Python generator, inspired by a tableau schema. If
 exausted, \verb|words| yields all binary words that don't contain pattern
 \verb|avoiding|, using the given occurrences of \verb|ones| and \verb|zeros|,
 respectively.
 
-\begin{margintable}
-\inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words_simple_snippet.py}
-\end{margintable}
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=10,lastline=30]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
-
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=10,lastline=30]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 
 Together with the decorator \verb|avoiding|
-\begin{margintable}[0.5cm]
+\begin{margintable}
 A \textit{decorator} is a function returning another function, usually applied
 as a function transformation using the \verb|@wrapper| syntax.
 
 The decorator syntax is merely syntactic sugar, the following two function
 definitions are semantically equivalent with respect to the
 \verb|staticmethod| decorator:
-\inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/decorator_snippet.py}
+\inputminted[baselinestretch=0.8,fontsize=\footnotesize]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/decorator_snippet.py}
 Decorators provides metaprogramming capabilities and modularity; for example, a
 \textit{memoized} version of Fibonacci numbers recursion can be coded using the
 \verb|lru_cache| decorator: 
-\inputminted[fontsize=\footnotesize]{python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/fibonacci_rec_snippet.py}
+\inputminted[baselinestretch=0.8,fontsize=\footnotesize]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/fibonacci_rec_snippet.py}
 
 \iffalse
 More about decorators can be found in
@@ -714,28 +716,21 @@ More about decorators can be found in
 
 \end{margintable}
 
-
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=32,lastline=56]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=32,lastline=56]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 
 with the two helper definitions \verb|words_as_strings| and \verb|rows_sums|
 
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=58,lastline=63]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=58,lastline=63]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 
 it allows us to enumerate words in our families with
 
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=86,lastline=99]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=86,lastline=99]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 
 over the domains for the number of $1$-bits, the length and $j$ params
-\begin{minted}[fontsize=\small]{python}
+\begin{minted}[baselinestretch=0.8]{python}
 >>> n_domain, l_domain, j_domain = (list(range(11)),
                                     list(range(13)),
                                     list(range(3)))
@@ -743,22 +738,22 @@ over the domains for the number of $1$-bits, the length and $j$ params
 respectively.  Counting words grouped by the number of $1$-bits and by their
 length by definitions
 
-\notbreakable{
-    \inputminted[fontsize=\small,stripnl=false,firstline=65,lastline=84]
-        {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
-}
+\inputminted[baselinestretch=0.8,stripnl=false,firstline=65,lastline=84]
+    {python}{deps/algebraic-gf-for-languages-avoiding-Riordan-patterns/src/words.py}
 
 respectively, we justify the content of previous tables with the following computations
 
 \marginnote[2.7cm]{Proves the set of words already enumerated in the \textit{first}
 row of Table \ref{tbl:avoiding:sets:words}.}
-\begin{minted}[fontsize=\small]{python}
+\begin{minted}[baselinestretch=0.8]{python}
 >>> binary_words = ones_then_zeros_words(n_domain, j_domain)
->>> words_as_strings([w for w_1 in [3] # doctest: +NORMALIZE_WHITESPACE
+>>> words_as_strings([w for w_1 in [3] 
 ...                     for w_0 in range(w_1+1)
-...                     for w in binary_words[J_index(1)][W_index(w_1, w_0)]])
-['111', '0111', '1011', '00111', '01011', '10011', '10101', '000111',
- '001011', '010011', '010101', '100011', '100101', '101001', '101010']
+...                     for J,W in [(J_index(1),W_index(w_1, w_0))]
+...                     for w in binary_words[J][W]])
+['111', '0111', '1011', '00111', '01011', '10011', '10101', 
+ '000111', '001011', '010011', '010101', '100011', '100101', 
+ '101001', '101010']
 
 >>> M = group_by_ones(n_domain, binary_words[J_index(1)])
 >>> rows_sums(M)
@@ -773,7 +768,7 @@ as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
     \left[\begin{array}{ccccccccccc}1 &   &   &   &   &   &   &   &   &   &  \\2 & 1 &   &   &   &   &   &   &   &   &  \\4 & 2 & 1 &   &   &   &   &   &   &   &  \\8 & 4 & 2 & 1 &   &   &   &   &   &   &  \\16 & 8 & 4 & 2 & 1 &   &   &   &   &   &  \\32 & 16 & 8 & 4 & 2 & 1 &   &   &   &   &  \\64 & 32 & 16 & 8 & 4 & 2 & 1 &   &   &   &  \\128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 &   &   &  \\256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 &   &  \\512 & 256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 &  \\1024 & 512 & 256 & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1\end{array}\right]
 \end{displaymath}
 
-\begin{minted}[fontsize=\small]{python}
+\begin{minted}[baselinestretch=0.8]{python}
 >>> binary_words = ones_then_zeros_words(l_domain, j_domain)
 >>> M = group_by_length(l_domain, binary_words[J_index(1)])
 >>> rows_sums(M)
@@ -788,16 +783,16 @@ as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
     \left[\begin{array}{ccccccccccccc}1 &   &   &   &   &   &   &   &   &   &   &   &  \\  & 1 &   &   &   &   &   &   &   &   &   &   &  \\2 &   & 1 &   &   &   &   &   &   &   &   &   &  \\  & 2 &   & 1 &   &   &   &   &   &   &   &   &  \\4 &   & 2 &   & 1 &   &   &   &   &   &   &   &  \\  & 4 &   & 2 &   & 1 &   &   &   &   &   &   &  \\8 &   & 4 &   & 2 &   & 1 &   &   &   &   &   &  \\  & 8 &   & 4 &   & 2 &   & 1 &   &   &   &   &  \\16 &   & 8 &   & 4 &   & 2 &   & 1 &   &   &   &  \\  & 16 &   & 8 &   & 4 &   & 2 &   & 1 &   &   &  \\32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1 &   &  \\  & 32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1 &  \\64 &   & 32 &   & 16 &   & 8 &   & 4 &   & 2 &   & 1\end{array}\right]
 \end{displaymath}
 
-\begin{margintable}[2cm]
-Proves the series development in row $j=2$ of Table \ref{tbl:L1_j1:0_j}
-as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
-\end{margintable}
-\begin{minted}[fontsize=\small]{python}
+\begin{minted}[baselinestretch=0.8]{python}
 >>> M = group_by_length(l_domain, binary_words[J_index(2)])
 >>> rows_sums(M)
 [1, 1, 3, 4, 11, 15, 38, 55, 135, 201, 483, 736, 1742]
 >>> M
 \end{minted}
+\begin{margintable}[-2cm]
+Proves the series development in row $j=2$ of Table \ref{tbl:L1_j1:0_j}
+as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
+\end{margintable}
 \begin{displaymath}
     \left[\begin{array}{ccccccccccccc}1 &   &   &   &   &   &   &   &   &   &   &   &  \\  & 1 &   &   &   &   &   &   &   &   &   &   &  \\2 &   & 1 &   &   &   &   &   &   &   &   &   &  \\  & 3 &   & 1 &   &   &   &   &   &   &   &   &  \\6 &   & 4 &   & 1 &   &   &   &   &   &   &   &  \\  & 9 &   & 5 &   & 1 &   &   &   &   &   &   &  \\18 &   & 13 &   & 6 &   & 1 &   &   &   &   &   &  \\  & 29 &   & 18 &   & 7 &   & 1 &   &   &   &   &  \\58 &   & 44 &   & 24 &   & 8 &   & 1 &   &   &   &  \\  & 96 &   & 64 &   & 31 &   & 9 &   & 1 &   &   &  \\192 &   & 151 &   & 90 &   & 39 &   & 10 &   & 1 &   &  \\  & 325 &   & 228 &   & 123 &   & 48 &   & 11 &   & 1 &  \\650 &   & 524 &   & 333 &   & 164 &   & 58 &   & 12 &   & 1\end{array}\right]
 \end{displaymath}
@@ -808,8 +803,9 @@ as row summation \verb|M|$\,\cdot\boldsymbol{1}$.
 In the previous section we proved results about the enumeration of words
 avoiding patterns from an algebraic point of view. The aim of this section is
 to analyze in more details some particular cases of the various pattern
-families. We approach these problems either combinatorially by providing an interpretation, or algebraically by
-computing the coefficients of the involved generating functions explicitly.
+families. We approach these problems either combinatorially by providing an
+interpretation, or algebraically by computing the coefficients of the involved
+generating functions explicitly.
 
 \subsection{Enumeration with respect to the number of $1$-bits}
 
@@ -938,17 +934,12 @@ are $S_{n}^{[\mathfrak{p}]} = n+1$ words for $j=1$.
 When $j=0$ there is no pattern to avoid and this situation corresponds to the
 enumeration of binary words $\left\lbrace w\in \lbrace 0,1 \rbrace^{*}: |w|_{0}
 \leq |w|_{1}=n\right\rbrace$.  After instantiating the generating function
-$S^{[\mathfrak{p}]}(t)$, we extract the $n$-th coefficient as follows
-\begin{displaymath}
-[t^{n}] S_{n}^{[\mathfrak{p}]}(t) =[t^{n}]\frac{1-\sqrt{1-4t}}{2t\sqrt{1-4t}}
-= \frac{1}{2}{{2(n+1)}\choose{n+1}}
-= {{2n+1}\choose{n+1}}
-= {{2n+1}\choose{n}}
-\end{displaymath}
+$S^{[\mathfrak{p}]}(t)$, we extract the $n$-th coefficient 
+$$\displaystyle [t^{n}] S_{n}^{[\mathfrak{p}]}(t)~=~[t^{n}]\frac{1-\sqrt{1-4t}}{2t\sqrt{1-4t}}$$
+obtaining
+$\displaystyle\frac{1}{2}{{2(n+1)}\choose{n+1}} = {{2n+1}\choose{n+1}} = {{2n+1}\choose{n}}$
 which simplifies by the identity
-\begin{displaymath}
-{{r+s+1}\choose{s}} = \sum_{q=0}^{s}{{{r+q}\choose{q}}}
-\end{displaymath}
+$\displaystyle{{r+s+1}\choose{s}} = \sum_{q=0}^{s}{{{r+q}\choose{q}}}$
 as desired. It is possible to state the following combinatorial interpretation:
 since the maximum number of $0$-bits  is $n$, we reserve $n$ boxes for them. To the
 left of each box reserve one more box and, finally, another one to the right of
@@ -1056,8 +1047,10 @@ words of length $n$ are of the form $w=1^{n}$, hence $L_{n}^{[\mathfrak{p}]} =
 When $j=1$ the pattern to avoid is $\mathfrak{p}=001$, therefore we instantiate and
 extract the $n$-th coefficient
 \begin{displaymath}
-L_{n}^{[\mathfrak{p}]} = 2[t^{n+1}]\frac{t}{1-t-t^{2}} + [t^{n}]\frac{t}{1-t-t^{2}}
-- [t^{n}]\frac{1}{1-2t^{2}} - 2[t^{n-1}]\frac{1}{1-2t^{2}}
+\begin{split}
+L_{n}^{[\mathfrak{p}]} &= 2[t^{n+1}]\frac{t}{1-t-t^{2}} + [t^{n}]\frac{t}{1-t-t^{2}}\\
+&- [t^{n}]\frac{1}{1-2t^{2}} - 2[t^{n-1}]\frac{1}{1-2t^{2}}
+\end{split}
 \end{displaymath}
 in order to have $L_{n}^{[\mathfrak{p}]} = 2F_{n+1} + F_{n} - a_{n} = F_{n+3} - a_{n}$,
 where $a_{2m}=2^{m}$ and $a_{2m+1}=2^{m+1}$.
@@ -1096,13 +1089,13 @@ $F_{n+1}=\sum_{i=0}^{n}{{ {n-i}\choose{i} }}$ to collect terms, we obtain
 \begin{displaymath}
     \sum_{j=0}^{m}{\sum_{i=0}^{m-j}{ {{m+j}\choose{i}}} }
     = \sum_{k=0}^{m}{{ {2m+1-k}\choose{k+1} }-{ {m}\choose{k+1} }}
-    = F_{2m+3}-2^{m} = L_{2m}^{[\mathfrak{p}]},
 \end{displaymath}
-completing the case for $n$ even.
+which equals $F_{2m+3}-2^{m} = L_{2m}^{[\mathfrak{p}]}$, closing the case
+for $n$ even.
 
 Let $n=2m+1$, therefore a word $w$ needs to have $m+1+j$ $1$-bits, where $j\in
-\lbrace 0,\ldots,m \rbrace$; conversely, $w$ needs to have $n-m-1-j=m-j$ $0$-bits.
-Fixing $j$ in the given range, from the substring $1^{m+1+j}$ select
+\lbrace 0,\ldots,m \rbrace$; conversely, $w$ needs to have $n-m-1-j=m-j$
+$0$-bits.  Fixing $j$ in the given range, from the substring $1^{m+1+j}$ select
 $i\in \lbrace 0,\ldots,m-j \rbrace$ $1$-bits  to introduce $i$ inversions as
 done for the even case; in parallel, selections can be done in $
 \sum_{j=0}^{m}{\sum_{i=0}^{m-j}{ {{m+1+j}\choose{i}}} } $ ways. The involved
@@ -1114,8 +1107,8 @@ excluded and binomials ${ {2m+1-k}\choose{k} }$ are included, for $k\in \lbrace
     \sum_{j=0}^{m}{\sum_{i=0}^{m-j}{ {{m+1+j}\choose{i}}} }
     = \sum_{k=0}^{m}{{ {2m+2-k}\choose{k+1} }-{ {m+1}\choose{k+1} }}
 \end{displaymath}
-which equals $F_{2m+4}-2^{m+1} = L_{2m+1}^{[\mathfrak{p}]}$,
-completing the case for $n$~odd.
+which equals $F_{2m+4}-2^{m+1} = L_{2m+1}^{[\mathfrak{p}]}$, closing the case
+for $n$~odd.
 \end{proof}
 
 \begin{corollary}
@@ -1194,9 +1187,7 @@ B^{[110]} = \left[\begin{array}{ccccccccccc}
 1 & 1 & -4 & 16 & -34 & 46 & -40 & 22 & -7 & 1 & \\
 1 & 0 & 5 & -20 & 50 & -80 & 86 & -62 & 29 & -8 & 1\end{array}\right]
 \end{displaymath}
-defined by functions
-$ d^{[110]}(t)=\frac{1}{1-t}$ and
-$h^{[110]}(t)=\frac{t}{1+t}$.
+defined by functions $ d^{[110]}(t)=\frac{1}{1-t}$ and $h^{[110]}(t)=\frac{t}{1+t}$.
 
 On the other hand, the Riordan array $\mathcal{R}^{[11100]}$, that is $j=2$ in
 the family, is the binomial transform of
